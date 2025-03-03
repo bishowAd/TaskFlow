@@ -11,7 +11,7 @@ public class Team
     public int ProjectId { get; set; }
     public DateTimeOffset CreatedDate { get; set; } 
 }
-
+// public Project Project { get; set; } //Taking this from sudhakarar.
 public class TeamGetDto
 {
     public int Id { get; set; }
