@@ -1,0 +1,152 @@
+using System;
+using System.Linq;
+using LearningStarter.Common;
+using LearningStarter.Data;
+using Microsoft.AspNetCore.Mvc;
+namespace LearningStarter.Controllers;
+using LearningStarter.Entities;
+using static Common.Response;
+[Route("api/sprints")]
+[ApiController]
+public class SprintsController : ControllerBase
+{
+    private readonly DataContext _dataContext;
+    
+    public SprintsController(DataContext dataContext)
+    {
+        _dataContext = dataContext;
+    }
+
+    [HttpGet]
+    public IActionResult Index()
+    {
+        var response = new Response();
+        var data  = _dataContext
+            .Set<Sprints>()
+            .Select(Sprints => new SprintsGetDto
+            {
+                Id=Sprints.Id,
+                Name=Sprints.Name,
+                ProjectId=Sprints.ProjectId,
+                StartDate=Sprints.StartDate,
+                EndDate=Sprints.EndDate,
+                CreatedDate =Sprints.CreatedDate,
+            })
+            .ToList();
+        response.Data = data;
+        return Ok(response);
+    }
+
+    [HttpGet("{id}")]
+    public IActionResult GetById(int id)
+    {
+        var response = new Response();
+        var data  = _dataContext
+            .Set<Sprints>()
+            .Select(Sprints => new SprintsGetDto
+            {
+                Id=Sprints.Id,
+                Name=Sprints.Name,
+                ProjectId=Sprints.ProjectId,
+                StartDate=Sprints.StartDate,
+                EndDate=Sprints.EndDate,
+                CreatedDate =Sprints.CreatedDate,
+            })
+            .FirstOrDefault(x => x.Id == id);
+        response.Data = data;
+        return Ok(response);
+    }
+
+    [HttpPost]
+    public IActionResult Create([FromBody] SprintsCreateDto createDto)
+    {
+        var response = new Response();
+        if (string.IsNullOrEmpty(createDto.Name))
+        {
+            response.AddError(nameof(createDto.Name), "Name is required");
+        }
+        
+        var sprintsToCreate = new Sprints
+        {
+            Name = createDto.Name,
+            ProjectId = createDto.ProjectId,
+            StartDate = createDto.StartDate,
+            EndDate = createDto.EndDate,
+            CreatedDate = DateTimeOffset.UtcNow,
+        };
+        
+        _dataContext.Set<Sprints>().Add(sprintsToCreate);
+        _dataContext.SaveChanges();
+
+        var sprintToReturn = new SprintsGetDto
+        {
+            Id = sprintsToCreate.Id,
+            Name = sprintsToCreate.Name,
+            ProjectId = sprintsToCreate.ProjectId,
+            StartDate = sprintsToCreate.StartDate,
+            EndDate = sprintsToCreate.EndDate,
+            CreatedDate = sprintsToCreate.CreatedDate,
+        };
+        response.Data = sprintToReturn;
+        return Created("",response);
+    }
+
+    [HttpPut("{id}")]
+    public IActionResult Update([FromBody] SprintsUpdateDto updateDto, int id)
+    {
+        var response = new Response();
+        var sprintsToUpdate = _dataContext.Set<Sprints>()
+            .FirstOrDefault(s => s.Id == id);
+        if (sprintsToUpdate == null)
+        {
+            response.AddError("id","Sprint not found");
+        }
+
+        if (response.HasErrors)
+        {
+            return BadRequest(response);
+        }
+        sprintsToUpdate.Name = updateDto.Name;
+        sprintsToUpdate.ProjectId = updateDto.ProjectId;
+        sprintsToUpdate.StartDate = updateDto.StartDate;
+        sprintsToUpdate.EndDate = updateDto.EndDate;
+        sprintsToUpdate.CreatedDate = updateDto.CreatedDate;
+        
+        _dataContext.SaveChanges();
+        var sprintsToReturn = new SprintsGetDto
+        {
+            Id = sprintsToUpdate.Id,
+            Name = sprintsToUpdate.Name,
+            ProjectId = sprintsToUpdate.ProjectId,
+            StartDate = sprintsToUpdate.StartDate,
+            EndDate = sprintsToUpdate.EndDate,
+            CreatedDate = sprintsToUpdate.CreatedDate,
+        };
+       
+        response.Data  = sprintsToReturn;
+        return Ok(response);
+        
+    }
+
+    [HttpDelete("{id}")]
+    public IActionResult Delete(int id)
+    {
+        var response = new Response();
+        
+        var sprintsToDelete = _dataContext.Set<Sprints>()
+            .FirstOrDefault(s => s.Id == id);
+        if (sprintsToDelete == null)
+        {
+            response.AddError("id","Sprint not found");
+        }
+
+        if (response.HasErrors)
+        {
+            return BadRequest(response);
+        }
+        _dataContext.Set<Sprints>().Remove(sprintsToDelete);
+        _dataContext.SaveChanges();
+        response.Data = true;
+        return Ok(response);
+    }
+}
