@@ -17,17 +17,17 @@ public class TeamsController : ControllerBase
     }
 
     [HttpGet]
-    public IActionResult GetALL()
+    public IActionResult GetAll()
     {
         var response = new Response();
         var data = _dataContext
             .Set <Team>()
-            .Select(Team => new TeamGetDto
+            .Select(team => new TeamGetDto
             {
-                Id = Team.Id,
-                Name = Team.Name,
-                ProjectId = Team.ProjectId,
-                CreatedDate = Team.CreatedDate
+                Id = team.Id,
+                Name = team.Name,
+                ProjectId = team.ProjectId,
+                CreatedDate = team.CreatedDate
             })
             .ToList();
         response.Data = data;
@@ -72,7 +72,7 @@ public class TeamsController : ControllerBase
         {
             return BadRequest(response);
         }
-        teamToUpdate.Name = updateDto.Name;
+        teamToUpdate!.Name = updateDto.Name;
         teamToUpdate.ProjectId = updateDto.ProjectId;
         teamToUpdate.CreatedDate = updateDto.CreatedDate;
         _dataContext.SaveChanges();
@@ -102,7 +102,7 @@ public class TeamsController : ControllerBase
         {
             return BadRequest(response);
         }
-        _dataContext.Set<Team>().Remove(teamToDelete);
+        _dataContext.Set<Team>().Remove(teamToDelete!);
         _dataContext.SaveChanges();
         response.Data = true;
         return Ok(response);
