@@ -16,6 +16,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
+using Task = System.Threading.Tasks.Task;
 
 namespace LearningStarter;
 
@@ -167,6 +168,7 @@ public class Startup
             {
                 FirstName = "Seeded",
                 LastName = "User",
+                Email = "seeded@email.com",
                 UserName = "admin",
             };
 

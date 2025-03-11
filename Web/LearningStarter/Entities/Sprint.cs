@@ -1,19 +1,22 @@
 using System;
+using System.Collections.Generic;
 
 namespace LearningStarter.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-public class Sprints
+public class Sprint
 {
     public int Id { get; set; }
     public string Name { get; set; }
     public int ProjectId { get; set; }
+    
+    public Project Project { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
     public DateTimeOffset CreatedDate { get; set; }
     
-   // public Project Project { get; set; } //Taking this from sudhakarar.
+    public ICollection<Task> Tasks { get; set; }
 }
 
 public class SprintsGetDto
@@ -45,9 +48,9 @@ public class SprintsUpdateDto
 }
 
 
-public class SprintEntityTypeConfiguration : IEntityTypeConfiguration<Sprints>
+public class SprintEntityTypeConfiguration : IEntityTypeConfiguration<Sprint>
 {
-    public void Configure(EntityTypeBuilder<Sprints> builder)
+    public void Configure(EntityTypeBuilder<Sprint> builder)
     {
         builder.ToTable("Sprints");
     }

@@ -4,13 +4,11 @@ namespace LearningStarter.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-public class TaskStatuses
+public class TaskStatus
 {
     public int Id { get; set; }
     public string Name { get; set; }
     public DateTimeOffset CreatedDate { get; set; }
-    
-    // public Project Project { get; set; } //Taking this from sudhakarar.
 }
 
 public class TaskStatusesGetDto
@@ -23,6 +21,7 @@ public class TaskStatusesGetDto
 public class TaskStatusesCreateDto
 {
     public string Name { get; set; }
+   
     public DateTimeOffset CreatedDate { get; set; }
 }
 
@@ -32,9 +31,9 @@ public class TaskStatusesUpdateDto
 }
 
 
-public class TaskStatusesEntityTypeConfiguration : IEntityTypeConfiguration<TaskStatuses>
+public class TaskStatusesEntityTypeConfiguration : IEntityTypeConfiguration<TaskStatus>
 {
-    public void Configure(EntityTypeBuilder<TaskStatuses> builder)
+    public void Configure(EntityTypeBuilder<TaskStatus> builder)
     {
         builder.ToTable("TaskStatuses");
     }

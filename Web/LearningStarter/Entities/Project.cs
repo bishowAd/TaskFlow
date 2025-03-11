@@ -1,0 +1,52 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+namespace LearningStarter.Entities;
+
+public class Project
+{
+    public int Id { get; set; }
+    [Required]
+    [MaxLength(100)]
+    public string Name { get; set; }
+    public string Description { get; set; }
+    [Required]
+    public DateTimeOffset CreateDate { get; set; }
+    public DateTimeOffset UpdateDate { get; set; }
+    
+    public ICollection<Task> Tasks { get; set; }
+    
+   
+}
+
+public class ProjectCreateDto
+{
+    public string Name { get; set; }
+    public string Description { get; set; } 
+    
+}
+
+public class ProjectUpdateDto
+{
+    public string Name { get; set; }
+    public string Description { get; set; } 
+}
+
+public class ProjectGetDto
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public string Description { get; set; }
+    public DateTimeOffset CreateDate { get; set; }
+  
+}
+public class ProjectEntityConfiguration : IEntityTypeConfiguration<Project>
+{
+    public void Configure(EntityTypeBuilder<Project> builder)
+    {
+      builder.ToTable("Projects");
+    }
+}

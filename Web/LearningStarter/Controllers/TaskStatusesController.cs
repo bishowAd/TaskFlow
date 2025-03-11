@@ -22,7 +22,7 @@ public class TaskStatusesController : ControllerBase
     {
         var response = new Response();
         var data  = _dataContext
-            .Set<TaskStatuses>()
+            .Set<TaskStatus>()
             .Select(taskStatuses => new TaskStatusesGetDto()
             {
                 Id=taskStatuses.Id,
@@ -39,7 +39,7 @@ public class TaskStatusesController : ControllerBase
     {
         var response = new Response();
         var data  = _dataContext
-            .Set<TaskStatuses>()
+            .Set<TaskStatus>()
             .Select(taskStatuses => new TaskStatusesGetDto()
             {
                 Id=taskStatuses.Id,
@@ -60,13 +60,13 @@ public class TaskStatusesController : ControllerBase
             response.AddError(nameof(createDto.Name), "Name is required");
         }
         
-        var taskStatusesToCreate = new TaskStatuses()
+        var taskStatusesToCreate = new TaskStatus()
         {
             Name = createDto.Name,
             CreatedDate = DateTimeOffset.UtcNow,
         };
         
-        _dataContext.Set<TaskStatuses>().Add(taskStatusesToCreate);
+        _dataContext.Set<TaskStatus>().Add(taskStatusesToCreate);
         _dataContext.SaveChanges();
 
         var taskStatusesToReturn = new TaskStatusesGetDto()
@@ -83,11 +83,11 @@ public class TaskStatusesController : ControllerBase
     public IActionResult Update([FromBody] TaskStatusesUpdateDto updateDto, int id)
     {
         var response = new Response();
-        var taskStatusesToUpdate = _dataContext.Set<TaskStatuses>()
+        var taskStatusesToUpdate = _dataContext.Set<TaskStatus>()
             .FirstOrDefault(s => s.Id == id);
         if (taskStatusesToUpdate == null)
         {
-            response.AddError("id","Sprint not found");
+            response.AddError("id","TaskStatus not found");
         }
 
         if (response.HasErrors)
@@ -115,7 +115,7 @@ public class TaskStatusesController : ControllerBase
     {
         var response = new Response();
         
-        var taskStatusesToDelete = _dataContext.Set<TaskStatuses>()
+        var taskStatusesToDelete = _dataContext.Set<TaskStatus>()
             .FirstOrDefault(s => s.Id == id);
         if (taskStatusesToDelete == null)
         {
@@ -126,7 +126,7 @@ public class TaskStatusesController : ControllerBase
         {
             return BadRequest(response);
         }
-        _dataContext.Set<TaskStatuses>().Remove(taskStatusesToDelete);
+        _dataContext.Set<TaskStatus>().Remove(taskStatusesToDelete);
         _dataContext.SaveChanges();
         response.Data = true;
         return Ok(response);

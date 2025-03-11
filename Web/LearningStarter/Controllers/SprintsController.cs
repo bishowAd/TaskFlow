@@ -8,7 +8,7 @@ using LearningStarter.Entities;
 using static Common.Response;
 [Route("api/sprints")]
 [ApiController]
-public class SprintsController : ControllerBase
+public class   SprintsController : ControllerBase
 {
     private readonly DataContext _dataContext;
     
@@ -22,7 +22,7 @@ public class SprintsController : ControllerBase
     {
         var response = new Response();
         var data  = _dataContext
-            .Set<Sprints>()
+            .Set<Sprint>()
             .Select(Sprints => new SprintsGetDto
             {
                 Id=Sprints.Id,
@@ -42,7 +42,7 @@ public class SprintsController : ControllerBase
     {
         var response = new Response();
         var data  = _dataContext
-            .Set<Sprints>()
+            .Set<Sprint>()
             .Select(Sprints => new SprintsGetDto
             {
                 Id=Sprints.Id,
@@ -65,8 +65,9 @@ public class SprintsController : ControllerBase
         {
             response.AddError(nameof(createDto.Name), "Name is required");
         }
+        //todo: check if project exist or not in Project table
         
-        var sprintsToCreate = new Sprints
+        var sprintsToCreate = new Sprint
         {
             Name = createDto.Name,
             ProjectId = createDto.ProjectId,
@@ -75,7 +76,7 @@ public class SprintsController : ControllerBase
             CreatedDate = DateTimeOffset.UtcNow,
         };
         
-        _dataContext.Set<Sprints>().Add(sprintsToCreate);
+        _dataContext.Set<Sprint>().Add(sprintsToCreate);
         _dataContext.SaveChanges();
 
         var sprintToReturn = new SprintsGetDto
@@ -95,7 +96,7 @@ public class SprintsController : ControllerBase
     public IActionResult Update([FromBody] SprintsUpdateDto updateDto, int id)
     {
         var response = new Response();
-        var sprintsToUpdate = _dataContext.Set<Sprints>()
+        var sprintsToUpdate = _dataContext.Set<Sprint>()
             .FirstOrDefault(s => s.Id == id);
         if (sprintsToUpdate == null)
         {
@@ -133,7 +134,7 @@ public class SprintsController : ControllerBase
     {
         var response = new Response();
         
-        var sprintsToDelete = _dataContext.Set<Sprints>()
+        var sprintsToDelete = _dataContext.Set<Sprint>()
             .FirstOrDefault(s => s.Id == id);
         if (sprintsToDelete == null)
         {
@@ -144,7 +145,7 @@ public class SprintsController : ControllerBase
         {
             return BadRequest(response);
         }
-        _dataContext.Set<Sprints>().Remove(sprintsToDelete);
+        _dataContext.Set<Sprint>().Remove(sprintsToDelete);
         _dataContext.SaveChanges();
         response.Data = true;
         return Ok(response);

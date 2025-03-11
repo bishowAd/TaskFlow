@@ -33,6 +33,7 @@ public class UsersController : ControllerBase
                 Id = x.Id,
                 FirstName = x.FirstName,
                 LastName = x.LastName,
+                Email = x.Email,
                 UserName = x.UserName
             })
             .ToList();
@@ -59,6 +60,7 @@ public class UsersController : ControllerBase
             Id = user.Id,
             FirstName = user.FirstName,
             LastName = user.LastName,
+            Email = user.Email,
             UserName = user.UserName,
         };
 
@@ -87,7 +89,10 @@ public class UsersController : ControllerBase
         {
             response.AddError("userName", "User name cannot be empty.");
         }
-
+        if (string.IsNullOrEmpty(userCreateDto.Email))
+        {
+            response.AddError("email", "email cannot be empty.");
+        }
         if (string.IsNullOrEmpty(userCreateDto.Password))
         {
             response.AddError("password", "Password cannot be empty.");
@@ -103,6 +108,7 @@ public class UsersController : ControllerBase
             FirstName = userCreateDto.FirstName,
             LastName = userCreateDto.LastName,
             UserName = userCreateDto.UserName,
+            Email = userCreateDto.Email,
         };
 
         _userManager.CreateAsync(userToCreate, userCreateDto.Password).Wait();
@@ -114,6 +120,7 @@ public class UsersController : ControllerBase
             Id = userToCreate.Id,
             FirstName = userToCreate.FirstName,
             LastName = userToCreate.LastName,
+            Email = userToCreate.Email,
             UserName = userToCreate.UserName
         };
 
@@ -152,6 +159,10 @@ public class UsersController : ControllerBase
         {
             response.AddError("lastName", "Last name cannot be empty.");
         }
+        if (string.IsNullOrEmpty(userUpdateDto.Email))
+        {
+            response.AddError("email", "email cannot be empty.");
+        }
 
         if (string.IsNullOrEmpty(userUpdateDto.UserName))
         {
@@ -171,6 +182,7 @@ public class UsersController : ControllerBase
         userToEdit.FirstName = userUpdateDto.FirstName;
         userToEdit.LastName = userUpdateDto.LastName;
         userToEdit.UserName = userUpdateDto.UserName;
+        userToEdit.Email = userUpdateDto.Email;
 
         _context.SaveChanges();
 
@@ -179,6 +191,7 @@ public class UsersController : ControllerBase
             Id = userToEdit.Id,
             FirstName = userToEdit.FirstName,
             LastName = userToEdit.LastName,
+            Email = userToEdit.Email,
             UserName = userToEdit.UserName,
         };
 
