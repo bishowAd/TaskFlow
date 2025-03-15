@@ -16,7 +16,7 @@ public class Sprint
     public DateTime EndDate { get; set; }
     public DateTimeOffset CreatedDate { get; set; }
     
-    public ICollection<Task> Tasks { get; set; }
+    public IEnumerable<Taskes> Tasks { get; set; }
 }
 
 public class SprintsGetDto

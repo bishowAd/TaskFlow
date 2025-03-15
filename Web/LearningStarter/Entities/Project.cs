@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+//using System.ComponentModel.DataAnnotations;
+//using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 namespace LearningStarter.Entities;
@@ -9,15 +9,15 @@ namespace LearningStarter.Entities;
 public class Project
 {
     public int Id { get; set; }
-    [Required]
-    [MaxLength(100)]
     public string Name { get; set; }
     public string Description { get; set; }
-    [Required]
     public DateTimeOffset CreateDate { get; set; }
     public DateTimeOffset UpdateDate { get; set; }
     
-    public ICollection<Task> Tasks { get; set; }
+    public ICollection<ProjectUser> ProjectUsers { get; set; }
+    public ICollection<ProjectOwner> ProjectOwners { get; set; }
+    public ICollection<Sprint> Sprints { get; set; }
+    public IEnumerable<Taskes> Tasks { get; set; }
     
    
 }

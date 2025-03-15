@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using System.Text.Json.Serialization;
+//using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -12,7 +12,11 @@ public class User : IdentityUser<int>
     public string LastName { get; set; }
     public List<UserRole> UserRoles { get; set; } = new();
     
-    public IEnumerable<ProjectOwner> Projects { get; set; }
+    public ICollection<ProjectUser> ProjectUsers { get; set; }
+    public ICollection<ProjectOwner> ProjectOwners { get; set; }
+    public ICollection<Taskes> AssignedTasks { get; set; }
+    public ICollection<TaskEvent> TaskEvents { get; set; }
+    public ICollection<TimeEntry> TimeEntries { get; set; }
 }
 
 public class UserCreateDto

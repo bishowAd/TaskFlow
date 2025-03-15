@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using IdentityModel;
@@ -17,6 +18,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.OpenApi.Models;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using Task = System.Threading.Tasks.Task;
+using TaskStatus = System.Threading.Tasks.TaskStatus;
 
 namespace LearningStarter;
 
@@ -156,6 +158,106 @@ public class Startup
 
         SeedRoles(dataContext, roleManager).Wait();
         SeedUsers(dataContext, userManager).Wait();
+        SeedProjects(dataContext);
+        SeedSprints(dataContext);
+        SeedTasks(dataContext);
+        SeedTaskStatuses(dataContext);
+    }
+
+    private static void SeedProjects(DataContext dataContext)
+    {
+        if (dataContext.Set<Project>().Any())
+        {
+            return;
+        }
+
+        var projectsToSeed = new List<Project>()
+        {
+            new()
+            {
+                Name = "Project 1",
+                Description = "This is Project 1",
+            },
+            new()
+            {
+                Name = "Project 2",
+                Description = "This is Project 2",
+            }
+        };
+        dataContext.Set<Project>().AddRange(projectsToSeed);
+        dataContext.SaveChanges();
+    } 
+    private static void SeedTaskStatuses(DataContext dataContext)
+    {
+        if (dataContext.Set<TaskStatuses>().Any())
+        {
+            return;
+        }
+
+        var taskStatusesToSeed = new List<TaskStatuses>()
+        {
+            new()
+            {
+                Name = "Status 1",
+            },
+            new()
+            {
+                Name = "Status 2",
+            }
+        };
+        dataContext.Set<TaskStatuses>().AddRange(taskStatusesToSeed);
+        dataContext.SaveChanges();
+    }
+   
+    private static void SeedSprints(DataContext dataContext)
+    {
+        if (dataContext.Set<Sprint>().Any())
+        {
+            return;
+        }
+
+        var sprintsToSeed = new List<Sprint>()
+        {
+            new()
+            {
+                Name = "Sprint 1",
+                ProjectId = 1,
+            },
+            new()
+            {
+                Name = "Sprint 2",
+                ProjectId = 1,
+            },
+            new()
+            {
+                Name = "Sprint 3",
+                ProjectId = 2,
+            }
+        };
+        dataContext.Set<Sprint>().AddRange(sprintsToSeed);
+        dataContext.SaveChanges();
+    }
+    
+    private static void SeedTasks(DataContext dataContext)
+    {
+        if (dataContext.Set<Taskes>().Any())
+        {
+            return;
+        }
+
+        var seededTask1 = new Taskes
+        {
+            Title = "Task 1",
+            Description = "This is Task 1",
+            ProjectId = 1,
+            AssignedToUserId = 1,
+            SprintId = 1,
+            StatusId = 1,
+            DueDate = DateTime.Today,
+
+        };
+        dataContext.Set<Taskes>().AddRange(seededTask1);
+        dataContext.SaveChanges();
     }
 
     private static async Task SeedUsers(DataContext dataContext, UserManager<User> userManager)

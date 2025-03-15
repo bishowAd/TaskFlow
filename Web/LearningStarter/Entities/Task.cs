@@ -1,28 +1,32 @@
 using System;
-using System.Threading.Tasks;
+using System.Collections.Generic;
+//using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.VisualBasic;
 
 namespace LearningStarter.Entities;
 
-public class Task
+public class Taskes
 {
     public int Id { get; set; }
     public string Title { get; set; }
     public string Description { get; set; }
     public int ProjectId { get; set; }
     public Project Project { get; set; }
-    public int AssignedToUserId { get; set; }
-    public User User { get; set; }
-    public int SprintId { get; set; }
+    public int? AssignedToUserId { get; set; }
+    public User AssignedToUser { get; set; }
+    public int? SprintId { get; set; }
     public Sprint Sprint { get; set; }
     
     public int StatusId { get; set; }
-    public TaskStatus TaskStatus { get; set; }
+    public TaskStatuses TaskStatuses { get; set; }
     public DateTime DueDate { get; set; }
     public DateTimeOffset CreatedDate { get; set; }
     public DateTimeOffset UpdatedDate { get; set; }
+    
+    public ICollection<TaskEvent> TaskEvents { get; set; }
+    public ICollection<TimeEntry> TimeEntries { get; set; }
 }
 
 public class TaskCreateDto
@@ -30,8 +34,10 @@ public class TaskCreateDto
     public string Title { get; set; }
     public string Description { get; set; }
     public int ProjectId { get; set; }
-    public int AssignedToUserId { get; set; }
-    public int SprintId { get; set; }
+    public int? AssignedToUserId { get; set; }
+    public int? SprintId { get; set; }
+    
+    public int StatusId { get; set; }
     public DateTime DueDate { get; set; }
 }
 
@@ -48,16 +54,17 @@ public class TaskGetDto
     public string Title { get; set; }
     public string Description { get; set; }
     public int ProjectId { get; set; }
-    public int AssignedToUserId { get; set; }
-    public int SprintId { get; set; }
+    public int? AssignedToUserId { get; set; }
+    public int? SprintId { get; set; }
+    public int StatusId { get; set; }
     public DateTime DueDate { get; set; }
     public DateTimeOffset CreatedDate { get; set; }
     public DateTimeOffset UpdatedDate { get; set; }
 }
 
-public class TaskEntityConfiguration : IEntityTypeConfiguration<Task>
+public class TaskesEntityConfiguration : IEntityTypeConfiguration<Taskes>
 {
-    public void Configure(EntityTypeBuilder<Task> builder)
+    public void Configure(EntityTypeBuilder<Taskes> builder)
     {
         builder.ToTable("Tasks");
         builder
@@ -70,7 +77,7 @@ public class TaskEntityConfiguration : IEntityTypeConfiguration<Task>
             .HasOne(t => t.Sprint)
             .WithMany(s => s.Tasks) 
             .HasForeignKey(t => t.SprintId)
-            .OnDelete(DeleteBehavior.Restrict); 
+            .OnDelete(DeleteBehavior.Restrict);  
         
     }
 }

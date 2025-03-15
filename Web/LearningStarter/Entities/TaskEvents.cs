@@ -8,7 +8,9 @@ namespace LearningStarter.Entities
     {
         public int Id { get; set; }
         public int TaskId { get; set; }
+        public Taskes Taskes { get; set; }
         public int UserId { get; set; }
+        public User User { get; set; }
         public string EventDescription { get; set; }
         public DateTimeOffset CreatedAt { get; set; } 
     }
@@ -50,6 +52,16 @@ namespace LearningStarter.Entities
 
             builder.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("CURRENT_TIMESTAMP");
+            
+            builder.HasOne(te => te.Taskes)
+                .WithMany(t => t.TaskEvents)
+                .HasForeignKey(te => te.TaskId)
+                .OnDelete(DeleteBehavior.Restrict); 
+
+            builder.HasOne(te => te.User)
+                .WithMany(u => u.TaskEvents)
+                .HasForeignKey(te => te.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
