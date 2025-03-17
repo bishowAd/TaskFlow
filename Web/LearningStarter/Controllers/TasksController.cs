@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Threading.Tasks;
 using LearningStarter.Common;
 using LearningStarter.Data;
 using LearningStarter.Entities;
@@ -40,9 +41,9 @@ public class TasksController : ControllerBase
                 UpdatedDate = UtcNow
             })
             .ToList();
+
         response.Data = data;
         return Ok(response);
-        
     }
 
     [HttpGet("{id}")]
@@ -50,9 +51,15 @@ public class TasksController : ControllerBase
     {
         var response = new Response();
         
-        var data = _dataContext
-            .Set<Taskes>()
-            .Select(task => new TaskGetDto
+        var task = _dataContext.Set<Taskes>().FirstOrDefault(t => t.Id == id);
+
+        if (task == null)
+        {
+            response.AddError("id", "Task not found");
+            return NotFound(response);
+        }
+
+        var data = new TaskGetDto
         {
             Id = task.Id,
             Title = task.Title,
@@ -64,24 +71,28 @@ public class TasksController : ControllerBase
             DueDate = task.DueDate,
             CreatedDate = UtcNow,
             UpdatedDate = UtcNow
-        })
-            .FirstOrDefault(task => task.Id == id);
+        };
+
         response.Data = data;
         return Ok(response);
     }
 
     [HttpPost]
-    public IActionResult Create([FromBody] TaskCreateDto createDto)
+    public async Task<IActionResult> Create([FromBody] TaskCreateDto createDto)
     {
         var response = new Response();
 
-        if (string.IsNullOrEmpty(createDto.Title))
+        if (string.IsNullOrWhiteSpace(createDto.Title))
         {
-            response.AddError("Title", "Title is required");
+            response.AddError("Title", "Title is required.");
         }
-        if (createDto.Description == null)
+        if (string.IsNullOrWhiteSpace(createDto.Description))
         {
-            response.AddError("Description", "Description is required");
+            response.AddError("Description", "Description is required.");
+        }
+        if (createDto.ProjectId <= 0 || !_dataContext.Set<Project>().Any(p => p.Id == createDto.ProjectId))
+        {
+            response.AddError("ProjectId", "Project not found.");
         }
 
         if (response.HasErrors)
@@ -89,7 +100,7 @@ public class TasksController : ControllerBase
             return BadRequest(response);
         }
         
-        var taskToCreate = new Taskes()
+        var taskToCreate = new Taskes
         {
             Title = createDto.Title,
             Description = createDto.Description,
@@ -97,11 +108,11 @@ public class TasksController : ControllerBase
             AssignedToUserId = createDto.AssignedToUserId,
             SprintId = createDto.SprintId,
             StatusId = createDto.StatusId,
-            DueDate = createDto.DueDate,
-            
+            DueDate = createDto.DueDate
         };
+
         _dataContext.Set<Taskes>().Add(taskToCreate);
-        _dataContext.SaveChanges();
+        await _dataContext.SaveChangesAsync();
 
         var taskToReturn = new TaskGetDto
         {
@@ -116,6 +127,7 @@ public class TasksController : ControllerBase
             CreatedDate = UtcNow,
             UpdatedDate = UtcNow
         };
+
         response.Data = taskToReturn;
         return Created("", response);
     }
@@ -125,26 +137,20 @@ public class TasksController : ControllerBase
     {
         var response = new Response();
         
-        if (string.IsNullOrEmpty(updateDto.Title))
+        if (string.IsNullOrWhiteSpace(updateDto.Title))
         {
-            response.AddError("Title", "Title is required");
+            response.AddError("Title", "Title is required.");
         }
-        if (updateDto.Description == null)
+        if (string.IsNullOrWhiteSpace(updateDto.Description))
         {
-            response.AddError("Description", "Description is required");
+            response.AddError("Description", "Description is required.");
         }
 
-        if (response.HasErrors)
-        {
-            return BadRequest(response);
-        }
-        
-        var taskToUpdate = _dataContext.Set<Taskes>()
-            .FirstOrDefault(task => task.Id == id);
+        var taskToUpdate = _dataContext.Set<Taskes>().FirstOrDefault(task => task.Id == id);
         
         if (taskToUpdate == null)
         {
-            response.AddError("id", $"Project {id} not found");
+            response.AddError("id", "Task not found.");
         }
 
         if (response.HasErrors)
@@ -155,6 +161,7 @@ public class TasksController : ControllerBase
         taskToUpdate.Title = updateDto.Title;
         taskToUpdate.Description = updateDto.Description;
         taskToUpdate.DueDate = updateDto.DueDate;
+
         _dataContext.SaveChanges();
 
         var taskToReturn = new TaskGetDto
@@ -164,6 +171,7 @@ public class TasksController : ControllerBase
             Description = taskToUpdate.Description,
             DueDate = taskToUpdate.DueDate,
         };
+
         response.Data = taskToReturn;
         return Ok(response);
     }
@@ -172,20 +180,17 @@ public class TasksController : ControllerBase
     public IActionResult Delete(int id)
     {
         var response = new Response();
-        var taskToDelete = _dataContext.Set<Taskes>()
-            .FirstOrDefault(task => task.Id == id);
+        var taskToDelete = _dataContext.Set<Taskes>().FirstOrDefault(task => task.Id == id);
 
         if (taskToDelete == null)
         {
-            response.AddError("id", $"Project {id} not found");
+            response.AddError("id", "Task not found.");
+            return NotFound(response);
         }
 
-        if (response.HasErrors)
-        {
-            return BadRequest(response);
-        }
         _dataContext.Set<Taskes>().Remove(taskToDelete);
         _dataContext.SaveChanges();
+
         response.Data = true;
         return Ok(response);
     }
