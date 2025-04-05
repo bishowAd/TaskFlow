@@ -19,7 +19,6 @@ public class ProjectOwnerGetDto
 {
     public int ProjectId { get; set; }
     public int UserId { get; set; }
-    public DateTimeOffset CreatedAt { get; set; }
 }
 
 public class ProjectOwnerCreateDto
