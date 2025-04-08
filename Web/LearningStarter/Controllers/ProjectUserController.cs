@@ -1,10 +1,8 @@
-/*
-using System;
-using System.Linq;
-using LearningStarter.Common;
+using Microsoft.AspNetCore.Mvc;
 using LearningStarter.Data;
 using LearningStarter.Entities;
-using Microsoft.AspNetCore.Mvc;
+using LearningStarter.Common;
+using System.Linq;
 
 namespace LearningStarter.Controllers
 {
@@ -25,11 +23,10 @@ namespace LearningStarter.Controllers
             var response = new Response();
 
             var data = _dataContext.Set<ProjectUser>()
-                .Select(e => new ProjectUserGetDto
+                .Select(pu => new ProjectUserGetDto
                 {
-                    ProjectId = e.ProjectId,
-                    UserId = e.UserId,
-                    CreatedAt = e.CreatedAt
+                    ProjectId = pu.ProjectId,
+                    UserId = pu.UserId
                 })
                 .ToList();
 
@@ -52,36 +49,26 @@ namespace LearningStarter.Controllers
                 response.AddError("UserId", "UserId must be a positive number.");
             }
 
-            var projectExists = _dataContext.Set<ProjectUser>().Any(p => p.ProjectId == createDto.ProjectId);
-            if (!projectExists)
-            {
-                response.AddError("ProjectId", "The specified ProjectId does not exist.");
-            }
-
+            var projectExists = _dataContext.Set<Project>().Any(p => p.Id == createDto.ProjectId);
             var userExists = _dataContext.Set<User>().Any(u => u.Id == createDto.UserId);
+
+            if (!projectExists)
+                response.AddError("Project", "Project not found.");
             if (!userExists)
-            {
-                response.AddError("UserId", "The specified UserId does not exist.");
-            }
+                response.AddError("User", "User not found.");
 
-            var projectUserExists = _dataContext.Set<ProjectUser>()
-                .Any(e => e.ProjectId == createDto.ProjectId && e.UserId == createDto.UserId);
-
-            if (projectUserExists)
-            {
-                response.AddError("Validation", "This user is already assigned to the project.");
-            }
+            var alreadyExists = _dataContext.Set<ProjectUser>()
+                .Any(pu => pu.ProjectId == createDto.ProjectId && pu.UserId == createDto.UserId);
+            if (alreadyExists)
+                response.AddError("Validation", "User already assigned to project.");
 
             if (response.HasErrors)
-            {
                 return BadRequest(response);
-            }
 
             var projectUser = new ProjectUser
             {
                 ProjectId = createDto.ProjectId,
-                UserId = createDto.UserId,
-                CreatedAt = DateTimeOffset.Now
+                UserId = createDto.UserId
             };
 
             _dataContext.Set<ProjectUser>().Add(projectUser);
@@ -90,105 +77,50 @@ namespace LearningStarter.Controllers
             response.Data = new ProjectUserGetDto
             {
                 ProjectId = projectUser.ProjectId,
-                UserId = projectUser.UserId,
-                CreatedAt = projectUser.CreatedAt
+                UserId = projectUser.UserId
             };
 
             return Created("", response);
         }
-
-        [HttpPut("{projectId}/{userId}")]
-        public IActionResult Update([FromBody] ProjectUserUpdateDto updateDto, int projectId, int userId)
+        [HttpGet("project/{projectId}/users")]
+        public IActionResult GetUsersByProjectId(int projectId)
         {
             var response = new Response();
 
-            var projectUser = _dataContext.Set<ProjectUser>()
-                .FirstOrDefault(e => e.ProjectId == projectId && e.UserId == userId);
-
-            if (projectUser == null)
+            var projectExists = _dataContext.Projects.Any(p => p.Id == projectId);
+            if (!projectExists)
             {
-                response.AddError("NotFound", "The specified ProjectUser relationship does not exist.");
+                response.AddError("NotFound", "Project not found.");
                 return NotFound(response);
             }
 
-            // Validate new ProjectId and UserId
-            if (updateDto.NewProjectId <= 0)
-            {
-                response.AddError("NewProjectId", "NewProjectId must be a positive number.");
-            }
+            var users = _dataContext.ProjectUsers
+                .Where(pu => pu.ProjectId == projectId)
+                .Select(pu => new
+                {
+                    pu.UserId,
+                    pu.User.FirstName,
+                    pu.User.LastName,
+                    pu.User.Email 
+                })
+                .ToList();
 
-            if (updateDto.NewUserId <= 0)
-            {
-                response.AddError("NewUserId", "NewUserId must be a positive number.");
-            }
-
-            var projectExists = _dataContext.Set<ProjectUser>().Any(p => p.ProjectId == updateDto.NewProjectId);
-            if (!projectExists)
-            {
-                response.AddError("NewProjectId", "The specified NewProjectId does not exist.");
-            }
-
-            var userExists = _dataContext.Set<User>().Any(u => u.Id == updateDto.NewUserId);
-            if (!userExists)
-            {
-                response.AddError("NewUserId", "The specified NewUserId does not exist.");
-            }
-
-            var projectUserExists = _dataContext.Set<ProjectUser>()
-                .Any(e => e.ProjectId == updateDto.NewProjectId && e.UserId == updateDto.NewUserId);
-
-            if (projectUserExists)
-            {
-                response.AddError("Validation", "This user is already assigned to the specified project.");
-            }
-
-            if (response.HasErrors)
-            {
-                return BadRequest(response);
-            }
-
-            // Update the entity
-            projectUser.ProjectId = updateDto.NewProjectId;
-            projectUser.UserId = updateDto.NewUserId;
-
-            _dataContext.SaveChanges();
-
-            response.Data = new ProjectUserGetDto
-            {
-                ProjectId = projectUser.ProjectId,
-                UserId = projectUser.UserId,
-                CreatedAt = projectUser.CreatedAt
-            };
-
+            response.Data = users;
             return Ok(response);
         }
+
 
         [HttpDelete("{projectId}/{userId}")]
         public IActionResult Delete(int projectId, int userId)
         {
             var response = new Response();
 
-            if (projectId <= 0)
-            {
-                response.AddError("ProjectId", "ProjectId must be a positive number.");
-            }
-
-            if (userId <= 0)
-            {
-                response.AddError("UserId", "UserId must be a positive number.");
-            }
-
-            if (response.HasErrors)
-            {
-                return BadRequest(response);
-            }
-
             var projectUser = _dataContext.Set<ProjectUser>()
-                .FirstOrDefault(e => e.ProjectId == projectId && e.UserId == userId);
+                .FirstOrDefault(pu => pu.ProjectId == projectId && pu.UserId == userId);
 
             if (projectUser == null)
             {
-                response.AddError("NotFound", "The specified ProjectUser relationship does not exist.");
+                response.AddError("NotFound", "User not assigned to this project.");
                 return NotFound(response);
             }
 
@@ -200,5 +132,3 @@ namespace LearningStarter.Controllers
         }
     }
 }
-
-*/
