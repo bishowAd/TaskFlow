@@ -21,3 +21,22 @@ export type UserDto = {
   lastName: string;
   userName: string;
 };
+
+export type TaskGetDto = {
+  id: number;
+  title: string;
+  description: string;
+  projectId: number;
+  assignedToUserId: number;
+  sprintId: number;
+  statusId: number;
+};
+
+export type TaskCreateUpdateDto = {
+  title: string;
+  description: string;
+  projectId: number;
+  assignedToUserId: number;
+  sprintId: number;
+  statusId: number;
+};

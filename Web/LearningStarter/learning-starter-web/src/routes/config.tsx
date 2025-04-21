@@ -5,6 +5,9 @@ import { useUser } from "../authentication/use-auth";
 import { UserPage } from "../pages/user-page/user-page";
 import { PageWrapper } from "../components/page-wrapper/page-wrapper";
 import { routes } from ".";
+import { Task } from "../pages/task-page/task-page";
+import { TaskUpdate } from "../pages/task-page/task-update";
+import { TaskCreate } from "../pages/task-page/task-create";
 
 //This is where you will tell React Router what to render when the path matches the route specified.
 export const Routes = () => {
@@ -19,8 +22,12 @@ export const Routes = () => {
           <Route path={routes.home} element={<LandingPage />} />
           {/* When path === /iser render UserPage */}
           <Route path={routes.user} element={<UserPage />} />
+          <Route path={routes.task} element={<Task />} />
+          <Route path={routes.taskCreate} element={<TaskCreate />} />
+          <Route path={routes.taskUpdate} element={<TaskUpdate />} />
           {/* Going to route "localhost:5001/" will go to homepage */}
           <Route path={routes.root} element={<Navigate to={routes.home} />} />
+         
 
           {/* This should always come last.  
             If the path has no match, show page not found */}

@@ -3,4 +3,7 @@ export const routes = {
   root: `/`,
   home: `/home`,
   user: `/user`,
+  task: `/tasks`,
+  taskUpdate: `/tasks/:id`,
+  taskCreate: `/tasks/create`,
 };
