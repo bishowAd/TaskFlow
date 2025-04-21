@@ -1,6 +1,13 @@
+import { ProjectDelete } from "../pages/projects-page/project-delete";
+import { ProjectListing } from "../pages/projects-page/project-listing";
+
 //This is where you will declare all of your routes (the ones that show up in the search bar)
 export const routes = {
   root: `/`,
   home: `/home`,
   user: `/user`,
+  projectListing: '/projects',
+  projectUpdate: '/projects/:id',
+  projectCreate: '/projects/create',
+  ProjectDelete: '/projects/delete/:id',
 };

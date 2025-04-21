@@ -21,3 +21,17 @@ export type UserDto = {
   lastName: string;
   userName: string;
 };
+
+export type ProjectGetDto ={
+  id: number;
+  name: string;
+  description: string;
+  createDate: string; 
+  updateDate: string;
+}
+export type ProjectCreateUpdateDto ={
+  name: string;
+  description: string;
+  createDate: string;
+  updateDate: string;
+}
