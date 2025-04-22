@@ -1,4 +1,4 @@
-import { Box, Button, Container, Flex, Space, TextInput, Title } from "@mantine/core"
+import { Box, Button, Card, Container, Flex, Space, TextInput, Title } from "@mantine/core"
 import { useEffect, useState } from "react"
 import { ApiResponse, ProjectCreateUpdateDto, ProjectGetDto } from "../../constants/types";
 import api from "../../config/axios";
@@ -6,7 +6,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { showNotification } from "@mantine/notifications";
 import { FormErrors, useForm } from "@mantine/form";
 import { routes } from "../../routes";
-import { DateTimePicker } from '@mantine/dates';
+import { DateInput } from '@mantine/dates';
 
 export const ProjectUpdate = () => {
     const [project, setproject] = useState<ProjectGetDto> ();
@@ -58,6 +58,10 @@ export const ProjectUpdate = () => {
        <Container>
         {project && (
         <form onSubmit={mantineForm.onSubmit(submitProject)}>
+          <Card shadow="sm" padding="lg" radius="md" withBorder>
+                <Title order={3} mb="md">
+                  Update your Project
+                </Title>
             <TextInput {...mantineForm.getInputProps("name")}  
             label = "Name"
             withAsterisk
@@ -66,12 +70,13 @@ export const ProjectUpdate = () => {
             label = "Description"
             withAsterisk
             />
-           <DateTimePicker
+          <DateInput
             value={mantineForm.values.updateDate ? new Date(mantineForm.values.updateDate) : new Date()}
              label="Last Updated"
              disabled
-            valueFormat="YYYY-MM-DD HH:mm"
+            valueFormat="YYYY-MM-DD hh:mm A"
             />
+
             <Space h={18}/>
             <Flex direction={"row"}>
             <Button type="submit">Submit</Button>
@@ -80,6 +85,7 @@ export const ProjectUpdate = () => {
                 variant="outline"
                 >Cancel</Button>
             </Flex>
+            </Card>
         </form>
         )}
        </Container>
