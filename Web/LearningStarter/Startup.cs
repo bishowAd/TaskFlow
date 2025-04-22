@@ -176,12 +176,17 @@ public class Startup
             new()
             {
                 Name = "Project 1",
-                Description = "This is Project 1",
+                Description = "This is Project 1111",
+                CreateDate = DateTime.Now,
+                UpdateDate = DateTime.Now,
             },
             new()
             {
                 Name = "Project 2",
                 Description = "This is Project 2",
+                CreateDate = DateTime.Now,
+                UpdateDate = DateTime.Now,
+
             }
         };
         dataContext.Set<Project>().AddRange(projectsToSeed);
