@@ -161,7 +161,10 @@ public class TasksController : ControllerBase
         taskToUpdate.Title = updateDto.Title;
         taskToUpdate.Description = updateDto.Description;
         taskToUpdate.DueDate = updateDto.DueDate;
-
+        taskToUpdate.ProjectId = updateDto.ProjectId;
+        taskToUpdate.AssignedToUserId = updateDto.AssignedToUserId;
+        taskToUpdate.SprintId = updateDto.SprintId;
+        taskToUpdate.StatusId = updateDto.StatusId;
         _dataContext.SaveChanges();
 
         var taskToReturn = new TaskGetDto
@@ -170,6 +173,10 @@ public class TasksController : ControllerBase
             Title = taskToUpdate.Title,
             Description = taskToUpdate.Description,
             DueDate = taskToUpdate.DueDate,
+            ProjectId = taskToUpdate.ProjectId,
+            AssignedToUserId = taskToUpdate.AssignedToUserId,
+            SprintId = taskToUpdate.SprintId,
+            StatusId = taskToUpdate.StatusId,
         };
 
         response.Data = taskToReturn;

@@ -198,11 +198,15 @@ public class Startup
         {
             new()
             {
-                Name = "Status 1",
+                Name = "To Do",
             },
             new()
             {
-                Name = "Status 2",
+                Name = "In Progress",
+            },
+            new()
+            {
+                Name = "Completed",
             }
         };
         dataContext.Set<TaskStatuses>().AddRange(taskStatusesToSeed);
