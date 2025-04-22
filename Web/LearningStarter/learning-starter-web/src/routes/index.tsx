@@ -1,3 +1,6 @@
+import { ProjectDelete } from "../pages/projects-page/project-delete";
+import { ProjectListing } from "../pages/projects-page/project-listing";
+
 //This is where you will declare all of your routes (the ones that show up in the search bar)
 export const routes = {
   root: `/`,
@@ -6,4 +9,8 @@ export const routes = {
   task: `/tasks`,
   taskUpdate: `/tasks/:id`,
   taskCreate: `/tasks/create`,
+  projectListing: '/projects',
+  projectUpdate: '/projects/:id',
+  projectCreate: '/projects/create',
+  ProjectDelete: '/projects/delete/:id',
 };

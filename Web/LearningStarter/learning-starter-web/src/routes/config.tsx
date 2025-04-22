@@ -8,6 +8,10 @@ import { routes } from ".";
 import { Task } from "../pages/task-page/task-page";
 import { TaskUpdate } from "../pages/task-page/task-update";
 import { TaskCreate } from "../pages/task-page/task-create";
+import { ProjectListing } from "../pages/projects-page/project-listing";
+import { ProjectUpdate } from "../pages/projects-page/project-update";
+import { ProjectCreate } from "../pages/projects-page/project-create";
+import { ProjectDelete } from "../pages/projects-page/project-delete";
 
 //This is where you will tell React Router what to render when the path matches the route specified.
 export const Routes = () => {
@@ -22,11 +26,18 @@ export const Routes = () => {
           <Route path={routes.home} element={<LandingPage />} />
           {/* When path === /iser render UserPage */}
           <Route path={routes.user} element={<UserPage />} />
+          <Route path={routes.projectListing} element={<ProjectListing />} />
+          <Route path={routes.projectUpdate} element={<ProjectUpdate />} />
+          <Route path={routes.projectCreate} element={<ProjectCreate />} />
+          <Route path="/projects/:id/delete" element={<ProjectDelete />} />
+
+
           <Route path={routes.task} element={<Task />} />
           <Route path={routes.taskCreate} element={<TaskCreate />} />
           <Route path={routes.taskUpdate} element={<TaskUpdate />} />
           {/* Going to route "localhost:5001/" will go to homepage */}
           <Route path={routes.root} element={<Navigate to={routes.home} />} />
+          
          
 
           {/* This should always come last.  

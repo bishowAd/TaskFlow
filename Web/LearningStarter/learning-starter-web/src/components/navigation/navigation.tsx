@@ -67,6 +67,13 @@ const navigation: NavigationItem[] = [
       to: routes.user,
     },
   },
+  {
+    text: "Projects",
+    hide: false,
+    nav:{
+      to: routes.projectListing,
+    },
+  },
 ];
 
 const DesktopNavigation = () => {

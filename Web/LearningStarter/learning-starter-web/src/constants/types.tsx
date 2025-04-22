@@ -41,12 +41,6 @@ export type TaskCreateUpdateDto = {
   statusId: number;
 };
 
-export type ProjectGetDto = {
-  id: number;
-  name: string;
-  description: string;
-  createDate: string;
-};
 
 export type SprintGetDto = {
   id: number;
@@ -62,3 +56,17 @@ export type TaskStatusGetDto = {
   name: string;
 };
 
+
+export type ProjectGetDto ={
+  id: number;
+  name: string;
+  description: string;
+  createDate: string; 
+  updateDate: string;
+}
+export type ProjectCreateUpdateDto ={
+  name: string;
+  description: string;
+  createDate: string;
+  updateDate: string;
+}
