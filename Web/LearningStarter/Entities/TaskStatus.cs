@@ -9,7 +9,6 @@ public class TaskStatuses
 {
     public int Id { get; set; }
     public string Name { get; set; }
-    public DateTimeOffset CreatedDate { get; set; }
     
     public ICollection<Taskes> Tasks { get; set; }
 }
@@ -18,14 +17,12 @@ public class TaskStatusesGetDto
 {
     public int Id { get; set; }
     public string Name { get; set; }
-    public DateTimeOffset CreatedDate { get; set; }
 }
 
 public class TaskStatusesCreateDto
 {
     public string Name { get; set; }
-   
-    public DateTimeOffset CreatedDate { get; set; }
+    
 }
 
 public class TaskStatusesUpdateDto
