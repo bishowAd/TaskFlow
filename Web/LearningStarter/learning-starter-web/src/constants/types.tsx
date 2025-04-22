@@ -22,6 +22,41 @@ export type UserDto = {
   userName: string;
 };
 
+export type TaskGetDto = {
+  id: number;
+  title: string;
+  description: string;
+  projectId: number;
+  assignedToUserId: number;
+  sprintId: number;
+  statusId: number;
+};
+
+export type TaskCreateUpdateDto = {
+  title: string;
+  description: string;
+  projectId: number;
+  assignedToUserId: number;
+  sprintId: number;
+  statusId: number;
+};
+
+
+export type SprintGetDto = {
+  id: number;
+  name: string;
+  projectId: number;
+  startDate: string;
+  endDate: string;
+  createdDate: string;
+};
+
+export type TaskStatusGetDto = {
+  id : number;
+  name: string;
+};
+
+
 export type ProjectGetDto ={
   id: number;
   name: string;

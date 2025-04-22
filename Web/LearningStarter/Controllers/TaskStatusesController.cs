@@ -27,7 +27,6 @@ public class TaskStatusesController : ControllerBase
             {
                 Id=taskStatuses.Id,
                 Name=taskStatuses.Name,
-                CreatedDate =taskStatuses.CreatedDate,
             })
             .ToList();
         response.Data = data;
@@ -44,7 +43,6 @@ public class TaskStatusesController : ControllerBase
             {
                 Id=taskStatuses.Id,
                 Name=taskStatuses.Name,
-                CreatedDate =taskStatuses.CreatedDate,
             })
             .FirstOrDefault(x => x.Id == id);
         response.Data = data;
@@ -63,7 +61,6 @@ public class TaskStatusesController : ControllerBase
         var taskStatusesToCreate = new TaskStatuses()
         {
             Name = createDto.Name,
-            CreatedDate = DateTimeOffset.UtcNow,
         };
         
         _dataContext.Set<TaskStatuses>().Add(taskStatusesToCreate);
@@ -73,7 +70,6 @@ public class TaskStatusesController : ControllerBase
         {
             Id = taskStatusesToCreate.Id,
             Name = taskStatusesToCreate.Name,
-            CreatedDate = taskStatusesToCreate.CreatedDate,
         };
         response.Data = taskStatusesToReturn;
         return Created("",response);
@@ -102,7 +98,6 @@ public class TaskStatusesController : ControllerBase
         {
             Id = taskStatusesToUpdate.Id,
             Name = taskStatusesToUpdate.Name,
-            CreatedDate = taskStatusesToUpdate.CreatedDate,
         };
        
         response.Data  = taskStatusesToReturn;
