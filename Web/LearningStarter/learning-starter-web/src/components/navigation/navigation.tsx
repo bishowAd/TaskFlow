@@ -68,6 +68,13 @@ const navigation: NavigationItem[] = [
     },
   },
   {
+    text: "Projects",
+    hide: false,
+    nav:{
+      to: routes.projectListing,
+    },
+  },
+  {
     text: "Sprints",
     hide: false,
     nav: {

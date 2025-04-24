@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 namespace LearningStarter.Entities;
+using Microsoft.EntityFrameworkCore.Metadata;
+
 
 public class Project
 {
@@ -41,6 +43,7 @@ public class ProjectGetDto
     public string Name { get; set; }
     public string Description { get; set; }
     public DateTimeOffset CreateDate { get; set; }
+    public DateTimeOffset UpdateDate { get; set; }
   
 }
 public class ProjectEntityConfiguration : IEntityTypeConfiguration<Project>
@@ -48,5 +51,10 @@ public class ProjectEntityConfiguration : IEntityTypeConfiguration<Project>
     public void Configure(EntityTypeBuilder<Project> builder)
     {
       builder.ToTable("Projects");
+      builder.Property(p => p.CreateDate)
+          .IsRequired();
+
+      builder.Property(p => p.UpdateDate)
+          .IsRequired();
     }
 }
