@@ -222,16 +222,22 @@ public class Startup
             {
                 Name = "Sprint 1",
                 ProjectId = 1,
+                Description = "This is Sprint 1",
+                IsCompleted = true,
             },
             new()
             {
                 Name = "Sprint 2",
-                ProjectId = 1,
+                ProjectId = 2,
+                Description = "This is Sprint 2",
+                IsCompleted = true,
             },
             new()
             {
                 Name = "Sprint 3",
                 ProjectId = 2,
+                Description = "This is Sprint 3",
+                IsCompleted = false,
             }
         };
         dataContext.Set<Sprint>().AddRange(sprintsToSeed);

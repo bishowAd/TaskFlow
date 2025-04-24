@@ -21,3 +21,25 @@ export type UserDto = {
   lastName: string;
   userName: string;
 };
+
+export type SprintGetDto = {
+  id: number;
+  name: string;
+  projectId: number;
+  startDate: string;  
+  endDate: string;
+  createdDate: string;
+  description: string;
+  isCompleted:boolean;
+};
+
+export type SprintCreateUpdateDto = {
+  id: number;
+  name: string;
+  projectId: number;
+  startDate: string;  
+  endDate: string;
+  createdDate: string;
+  description: string;
+  isCompleted:boolean;
+};
