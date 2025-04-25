@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace LearningStarter.Controllers;
 using LearningStarter.Entities;
 using static Common.Response;
+
 [Route("api/sprints")]
 [ApiController]
 public class   SprintsController : ControllerBase
@@ -28,6 +29,8 @@ public class   SprintsController : ControllerBase
                 Id=Sprints.Id,
                 Name=Sprints.Name,
                 ProjectId=Sprints.ProjectId,
+                Description= Sprints.Description,
+                IsCompleted = Sprints.IsCompleted,
                 StartDate=Sprints.StartDate,
                 EndDate=Sprints.EndDate,
                 CreatedDate =Sprints.CreatedDate,
@@ -48,6 +51,8 @@ public class   SprintsController : ControllerBase
                 Id=Sprints.Id,
                 Name=Sprints.Name,
                 ProjectId=Sprints.ProjectId,
+                Description= Sprints.Description,
+                IsCompleted = Sprints.IsCompleted,
                 StartDate=Sprints.StartDate,
                 EndDate=Sprints.EndDate,
                 CreatedDate =Sprints.CreatedDate,
@@ -71,6 +76,8 @@ public class   SprintsController : ControllerBase
         {
             Name = createDto.Name,
             ProjectId = createDto.ProjectId,
+            Description= createDto.Description,
+            IsCompleted = createDto.IsCompleted,
             StartDate = createDto.StartDate,
             EndDate = createDto.EndDate,
             CreatedDate = DateTimeOffset.UtcNow,
@@ -84,6 +91,8 @@ public class   SprintsController : ControllerBase
             Id = sprintsToCreate.Id,
             Name = sprintsToCreate.Name,
             ProjectId = sprintsToCreate.ProjectId,
+            Description= sprintsToCreate.Description,
+            IsCompleted = sprintsToCreate.IsCompleted,
             StartDate = sprintsToCreate.StartDate,
             EndDate = sprintsToCreate.EndDate,
             CreatedDate = sprintsToCreate.CreatedDate,
@@ -109,6 +118,8 @@ public class   SprintsController : ControllerBase
         }
         sprintsToUpdate.Name = updateDto.Name;
         sprintsToUpdate.ProjectId = updateDto.ProjectId;
+        sprintsToUpdate.Description = updateDto.Description;
+        sprintsToUpdate.IsCompleted = updateDto.IsCompleted;
         sprintsToUpdate.StartDate = updateDto.StartDate;
         sprintsToUpdate.EndDate = updateDto.EndDate;
         sprintsToUpdate.CreatedDate = updateDto.CreatedDate;
@@ -119,6 +130,8 @@ public class   SprintsController : ControllerBase
             Id = sprintsToUpdate.Id,
             Name = sprintsToUpdate.Name,
             ProjectId = sprintsToUpdate.ProjectId,
+            Description = sprintsToUpdate.Description,
+            IsCompleted = sprintsToUpdate.IsCompleted,
             StartDate = sprintsToUpdate.StartDate,
             EndDate = sprintsToUpdate.EndDate,
             CreatedDate = sprintsToUpdate.CreatedDate,

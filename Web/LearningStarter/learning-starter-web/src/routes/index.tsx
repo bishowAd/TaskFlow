@@ -7,6 +7,8 @@ export const routes = {
   root: `/`,
   home: `/home`,
   user: `/user`,
+  sprintPage: `/sprints`,
+  sprintUpdate : `/sprints/:id`,
   task: `/tasks`,
   taskUpdate: `/tasks/:id`,
   taskCreate: `/tasks/create`,

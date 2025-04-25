@@ -12,6 +12,8 @@ import { ProjectListing } from "../pages/projects-page/project-listing";
 import { ProjectUpdate } from "../pages/projects-page/project-update";
 import { ProjectCreate } from "../pages/projects-page/project-create";
 import { ProjectDelete } from "../pages/projects-page/project-delete";
+import { SprintPage } from "../pages/sprint-page/sprint-page";
+import { SprintUpdate} from "../pages/sprint-page/sprint-update";
 import { ProjectTasks } from "../pages/task-page/project-task";
 import { MyTasks } from "../pages/task-page/my-task";
 
@@ -43,6 +45,8 @@ export const Routes = () => {
           
          
 
+          <Route path={routes.sprintPage} element={<SprintPage />} />
+          <Route path={routes.sprintUpdate} element={<SprintUpdate/>} />
           {/* This should always come last.  
             If the path has no match, show page not found */}
           <Route path="*" element={<NotFoundPage />} />

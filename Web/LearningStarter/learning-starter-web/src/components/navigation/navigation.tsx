@@ -74,6 +74,14 @@ const navigation: NavigationItem[] = [
       to: routes.projectListing,
     },
   },
+  {
+    text: "Sprints",
+    hide: false,
+    nav: {
+      to: routes.sprintPage,
+    }
+
+  }
 ];
 
 const DesktopNavigation = () => {
