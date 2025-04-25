@@ -44,8 +44,8 @@ const isDark = colorScheme === 'dark';
        </Button>
        <Space h="md"/>
 
-       <Button 
-        size="md"> My Task </Button>
+       <Button onClick={() => navigate(routes.myTasks)}
+        size="md"> My Tasks </Button>
        </Box>
 
     </Container>

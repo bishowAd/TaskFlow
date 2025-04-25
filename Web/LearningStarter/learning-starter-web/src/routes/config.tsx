@@ -12,10 +12,11 @@ import { ProjectListing } from "../pages/projects-page/project-listing";
 import { ProjectUpdate } from "../pages/projects-page/project-update";
 import { ProjectCreate } from "../pages/projects-page/project-create";
 import { ProjectDelete } from "../pages/projects-page/project-delete";
+import { ProjectTasks } from "../pages/task-page/project-task";
+import { MyTasks } from "../pages/task-page/my-task";
 
-//This is where you will tell React Router what to render when the path matches the route specified.
 export const Routes = () => {
-  //Calling the useUser() from the use-auth.tsx in order to get user information
+
   const user = useUser();
   return (
     <>
@@ -30,6 +31,8 @@ export const Routes = () => {
           <Route path={routes.projectUpdate} element={<ProjectUpdate />} />
           <Route path={routes.projectCreate} element={<ProjectCreate />} />
           <Route path="/projects/:id/delete" element={<ProjectDelete />} />
+          <Route path={routes.projectTasks} element={<ProjectTasks />} />
+          <Route path={routes.myTasks} element={<MyTasks />} />
 
 
           <Route path={routes.task} element={<Task />} />
