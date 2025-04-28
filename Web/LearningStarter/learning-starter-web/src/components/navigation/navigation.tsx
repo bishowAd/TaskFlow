@@ -67,6 +67,13 @@ const navigation: NavigationItem[] = [
       to: routes.user,
     },
   },
+  {
+    text: "Time Entries",
+    hide: false,
+    nav: {
+      to: routes.timeentry,
+    },
+  },
 ];
 
 const DesktopNavigation = () => {
