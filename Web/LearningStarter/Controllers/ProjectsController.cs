@@ -30,6 +30,8 @@ public class ProjectsController : ControllerBase
                 Id = project.Id,
                 Name = project.Name,
                 Description = project.Description,
+                CreateDate = project.CreateDate,
+                UpdateDate = project.UpdateDate,
             })
             .ToList();
         response.Data = data;
@@ -44,13 +46,16 @@ public class ProjectsController : ControllerBase
         
         var data = _dataContext
             .Set<Project>()
+            .Where(project => project.Id == id)
             .Select(project => new ProjectGetDto
         {
             Id = project.Id,
             Name = project.Name,
             Description = project.Description,
+            CreateDate = project.CreateDate,
+            UpdateDate = project.UpdateDate
         })
-            .FirstOrDefault(project => project.Id == id);
+            .FirstOrDefault();
         response.Data = data;
         return Ok(response);
     }
@@ -78,7 +83,8 @@ public class ProjectsController : ControllerBase
         {
             Name = createDto.Name,
             Description = createDto.Description,
-            CreateDate = DateTimeOffset.Now
+            CreateDate = DateTimeOffset.Now,
+            UpdateDate = DateTimeOffset.Now
         };
         _dataContext.Set<Project>().Add(projectToCreate);
         _dataContext.SaveChanges();
@@ -88,7 +94,8 @@ public class ProjectsController : ControllerBase
             Id = projectToCreate.Id,
             Name = projectToCreate.Name,
             Description = projectToCreate.Description,
-            CreateDate = projectToCreate.CreateDate
+            CreateDate = projectToCreate.CreateDate,
+            UpdateDate = projectToCreate.UpdateDate
         };
         response.Data = projectToReturn;
         return Created("", response);
@@ -136,6 +143,8 @@ public class ProjectsController : ControllerBase
             Id = projectToUpdate.Id,
             Name = projectToUpdate.Name,
             Description = projectToUpdate.Description,
+            CreateDate = projectToUpdate.CreateDate,
+            UpdateDate = projectToUpdate.UpdateDate
         };
         response.Data = projectToReturn;
         return Ok(response);

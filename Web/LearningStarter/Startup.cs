@@ -176,12 +176,17 @@ public class Startup
             new()
             {
                 Name = "Project 1",
-                Description = "This is Project 1",
+                Description = "This is Project 1111",
+                CreateDate = DateTime.Now,
+                UpdateDate = DateTime.Now,
             },
             new()
             {
                 Name = "Project 2",
                 Description = "This is Project 2",
+                CreateDate = DateTime.Now,
+                UpdateDate = DateTime.Now,
+
             }
         };
         dataContext.Set<Project>().AddRange(projectsToSeed);
@@ -198,11 +203,15 @@ public class Startup
         {
             new()
             {
-                Name = "Status 1",
+                Name = "To Do",
             },
             new()
             {
-                Name = "Status 2",
+                Name = "In Progress",
+            },
+            new()
+            {
+                Name = "Completed",
             }
         };
         dataContext.Set<TaskStatuses>().AddRange(taskStatusesToSeed);
@@ -222,16 +231,22 @@ public class Startup
             {
                 Name = "Sprint 1",
                 ProjectId = 1,
+                Description = "This is Sprint 1",
+                IsCompleted = true,
             },
             new()
             {
                 Name = "Sprint 2",
-                ProjectId = 1,
+                ProjectId = 2,
+                Description = "This is Sprint 2",
+                IsCompleted = true,
             },
             new()
             {
                 Name = "Sprint 3",
                 ProjectId = 2,
+                Description = "This is Sprint 3",
+                IsCompleted = false,
             }
         };
         dataContext.Set<Sprint>().AddRange(sprintsToSeed);
@@ -245,18 +260,50 @@ public class Startup
             return;
         }
 
-        var seededTask1 = new Taskes
+        var tasksToSeed = new List<Taskes>()
         {
-            Title = "Task 1",
-            Description = "This is Task 1",
-            ProjectId = 1,
-            AssignedToUserId = 1,
-            SprintId = 1,
-            StatusId = 1,
-            DueDate = DateTime.Today,
-
+            new()
+            {
+                Title = "Task 1",
+                Description = "This is Task 1",
+                ProjectId = 1,
+                AssignedToUserId = 1,
+                SprintId = 1,
+                StatusId = 1,
+                DueDate = DateTime.Today,
+            },
+            new()
+            {
+                Title = "Task 2",
+                Description = "This is Task 2",
+                ProjectId = 1,
+                AssignedToUserId = 1,
+                SprintId = 1,
+                StatusId = 1,
+                DueDate = DateTime.Today,
+            },
+            new()
+            {
+                Title = "Task 3",
+                Description = "This is Task 3",
+                ProjectId = 1,
+                AssignedToUserId = 1,
+                SprintId = 1,
+                StatusId = 1,
+                DueDate = DateTime.Today,
+            },
+            new()
+            {
+                Title = "Task 4",
+                Description = "This is Task 4",
+                ProjectId = 1,
+                AssignedToUserId = 1,
+                SprintId = 1,
+                StatusId = 1,
+                DueDate = DateTime.Today,
+            }
         };
-        dataContext.Set<Taskes>().AddRange(seededTask1);
+        dataContext.Set<Taskes>().AddRange(tasksToSeed);
         dataContext.SaveChanges();
     }
 
