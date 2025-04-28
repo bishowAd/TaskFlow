@@ -12,6 +12,7 @@ import {
 import api from "../../config/axios";
 import { showNotification } from "@mantine/notifications";
 import { createStyles } from "@mantine/emotion";
+import { LandingPage } from "../landing-page/landing-page";
 
 type LoginRequest = {
   userName: string;
@@ -60,7 +61,7 @@ export const LoginPage = ({
 
     if (response.data.data) {
       showNotification({ message: "Successfully Logged In!", color: "green" });
-      fetchCurrentUser();
+      
     }
   }, []);
 
