@@ -18,4 +18,5 @@ export const routes = {
   ProjectDelete: '/projects/delete/:id',
   projectTasks: "/projects/:id/tasks",
   myTasks: "/mytasks",
+  timeentry: `/timeentry`
 };

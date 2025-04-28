@@ -16,6 +16,7 @@ import { SprintPage } from "../pages/sprint-page/sprint-page";
 import { SprintUpdate} from "../pages/sprint-page/sprint-update";
 import { ProjectTasks } from "../pages/task-page/project-task";
 import { MyTasks } from "../pages/task-page/my-task";
+import TimeEntries from "../pages/time-entry/time-entry";
 
 export const Routes = () => {
 
@@ -44,7 +45,7 @@ export const Routes = () => {
           <Route path={routes.root} element={<Navigate to={routes.home} />} />
           
          
-
+          <Route path={routes.timeentry} element={<TimeEntries/>}/>
           <Route path={routes.sprintPage} element={<SprintPage />} />
           <Route path={routes.sprintUpdate} element={<SprintUpdate/>} />
           {/* This should always come last.  
