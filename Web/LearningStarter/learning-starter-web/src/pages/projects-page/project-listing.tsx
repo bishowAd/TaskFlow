@@ -1,9 +1,18 @@
-import { Box, Button, Card, Container, Flex, Space, Text, Title } from "@mantine/core";
+import {
+  Box,
+  Button,
+  Card,
+  Container,
+  Flex,
+  Space,
+  Text,
+  Title,
+} from "@mantine/core";
 import { showNotification } from "@mantine/notifications";
 import { useEffect, useState } from "react";
 import api from "../../config/axios";
 import { ApiResponse, ProjectGetDto } from "../../constants/types";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { routes } from "../../routes";
 import { createStyles } from "@mantine/emotion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -18,7 +27,9 @@ export const ProjectListing = () => {
     fetchProjects();
 
     async function fetchProjects() {
-      const response = await api.get<ApiResponse<ProjectGetDto[]>>("/api/projects");
+      const response = await api.get<ApiResponse<ProjectGetDto[]>>(
+        "/api/projects"
+      );
       if (response.data.hasErrors) {
         showNotification({ message: "Error fetching projects." });
       }
@@ -34,8 +45,13 @@ export const ProjectListing = () => {
         <Box h={20}>
           <Title order={2}>Projects</Title>
         </Box>
-        <Button onClick={() => { navigate(routes.projectCreate) }}>
-          <FontAwesomeIcon icon={faPlus} /><Space w={8} />
+        <Button
+          onClick={() => {
+            navigate(routes.projectCreate);
+          }}
+        >
+          <FontAwesomeIcon icon={faPlus} />
+          <Space w={8} />
           New Project
         </Button>
       </Flex>
@@ -45,30 +61,45 @@ export const ProjectListing = () => {
           <Box key={project.id} style={{ width: 300 }}>
             <Card shadow="sm" padding="lg" radius="md" withBorder>
               <Card.Section withBorder inheritPadding py="xs">
-                <Title order={4}>{project.name}</Title>
+                <Title order={4}>
+                  <Link
+                    to={routes.projectTasks.replace(":id", `${project.id}`)}
+                    style={{ textDecoration: "none" }}
+                  >
+                    {project.name}
+                  </Link>
+                </Title>
               </Card.Section>
               <Space h="sm" />
-              <Text size="sm" c="dimmed">{project.description}</Text>
+              <Text size="sm" c="dimmed">
+                {project.description}
+              </Text>
               <Space h="sm" />
               <Text size="xs">
-                Created: {new Date(project.createDate).toLocaleString(undefined, {
-                  year: "numeric",
-                  month: "2-digit",
-                  day: "2-digit",
-                  hour: "2-digit",
-                  minute: "2-digit",
-                  hour12: true,
-                }).replace(",", "")}
+                Created:{" "}
+                {new Date(project.createDate)
+                  .toLocaleString(undefined, {
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: true,
+                  })
+                  .replace(",", "")}
               </Text>
               <Text size="xs">
-                Updated: {new Date(project.updateDate).toLocaleString(undefined, {
-                  year: "numeric",
-                  month: "2-digit",
-                  day: "2-digit",
-                  hour: "2-digit",
-                  minute: "2-digit",
-                  hour12: true,
-                }).replace(",", "")}
+                Updated:{" "}
+                {new Date(project.updateDate)
+                  .toLocaleString(undefined, {
+                    year: "numeric",
+                    month: "2-digit",
+                    day: "2-digit",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    hour12: true,
+                  })
+                  .replace(",", "")}
               </Text>
               <Space h="sm" />
               <Flex justify="space-between">
@@ -76,7 +107,9 @@ export const ProjectListing = () => {
                   size="xs"
                   variant="light"
                   onClick={() =>
-                    navigate(routes.projectUpdate.replace(":id", `${project.id}`))
+                    navigate(
+                      routes.projectUpdate.replace(":id", `${project.id}`)
+                    )
                   }
                 >
                   <FontAwesomeIcon icon={faPencil} />
@@ -87,9 +120,7 @@ export const ProjectListing = () => {
                   size="xs"
                   color="red"
                   variant="light"
-                  onClick={() =>
-                    navigate(`/projects/${project.id}/delete`)
-                  }
+                  onClick={() => navigate(`/projects/${project.id}/delete`)}
                 >
                   <FontAwesomeIcon icon={faTrash} />
                   <Space w={5} />

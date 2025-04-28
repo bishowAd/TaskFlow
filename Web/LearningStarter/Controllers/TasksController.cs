@@ -76,6 +76,33 @@ public class TasksController : ControllerBase
         response.Data = data;
         return Ok(response);
     }
+    
+    [HttpGet("assigned-to/{userId}")]
+    public IActionResult GetTasksAssignedToUser(int userId)
+    {
+        var response = new Response();
+
+        var data = _dataContext.Set<Taskes>()
+            .Where(task => task.AssignedToUserId == userId)
+            .Select(task => new TaskGetDto
+            {
+                Id = task.Id,
+                Title = task.Title,
+                Description = task.Description,
+                ProjectId = task.ProjectId,
+                AssignedToUserId = task.AssignedToUserId,
+                SprintId = task.SprintId,
+                StatusId = task.StatusId,
+                DueDate = task.DueDate,
+                CreatedDate = task.CreatedDate,
+                UpdatedDate = task.UpdatedDate
+            })
+            .ToList();
+
+        response.Data = data;
+        return Ok(response);
+    }
+
 
     [HttpPost]
     public async Task<IActionResult> Create([FromBody] TaskCreateDto createDto)
