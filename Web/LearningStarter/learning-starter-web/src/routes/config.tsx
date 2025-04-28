@@ -14,6 +14,7 @@ import { ProjectCreate } from "../pages/projects-page/project-create";
 import { ProjectDelete } from "../pages/projects-page/project-delete";
 import { SprintPage } from "../pages/sprint-page/sprint-page";
 import { SprintUpdate} from "../pages/sprint-page/sprint-update";
+import TimeEntries from "../pages/time-entry/time-entry";
 
 //This is where you will tell React Router what to render when the path matches the route specified.
 export const Routes = () => {
@@ -41,7 +42,7 @@ export const Routes = () => {
           <Route path={routes.root} element={<Navigate to={routes.home} />} />
           
          
-
+          <Route path={routes.timeentry} element={<TimeEntries/>}/>
           <Route path={routes.sprintPage} element={<SprintPage />} />
           <Route path={routes.sprintUpdate} element={<SprintUpdate/>} />
           {/* This should always come last.  

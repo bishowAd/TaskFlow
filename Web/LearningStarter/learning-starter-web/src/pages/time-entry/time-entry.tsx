@@ -1,0 +1,255 @@
+import { useState, useEffect } from "react";
+import {
+  Container,
+  TextInput,
+  Button,
+  Modal,
+  Card,
+  Group,
+  Space,
+  Divider,
+  SimpleGrid,
+  Title,
+} from "@mantine/core";
+import { DateTimePicker } from "@mantine/dates";
+import { showNotification } from "@mantine/notifications";
+import api from "../../config/axios";
+import { ApiResponse } from "../../constants/types";
+
+export interface TimeEntryGetDto {
+  id: number;
+  taskId: number;
+  userId: number;
+  startDate: string;
+  endDate: string;
+}
+export interface TimeEntryCreateDto {
+  taskId: number;
+  userId: number;
+  startDate: string;
+  endDate: string;
+}
+export interface TimeEntryUpdateDto {
+  taskId: number;
+  userId: number;
+  startDate: string;
+  endDate: string;
+}
+
+export const TimeEntries = () => {
+  const [timeEntries, setTimeEntries] = useState<TimeEntryGetDto[]>([]);
+  const [newTimeEntry, setNewTimeEntry] = useState({
+    taskId: "",
+    userId: "",
+    startDate: new Date().toISOString(),
+    endDate: new Date().toISOString(),
+  });
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [currentId, setCurrentId] = useState<number | null>(null);
+
+  useEffect(() => {
+    fetchTimeEntries();
+  }, []);
+
+  const fetchTimeEntries = async () => {
+    try {
+      const response = await api.get<ApiResponse<TimeEntryGetDto[]>>("/api/TimeEntries");
+      if (response.data.data) {
+        setTimeEntries(response.data.data);
+      }
+    } catch (error) {
+      showNotification({ message: "Error fetching time entries", color: "red" });
+      console.error(error);
+    }
+  };
+
+  const handleCreate = async () => {
+    try {
+      const payload: TimeEntryCreateDto = {
+        taskId: Number(newTimeEntry.taskId),
+        userId: Number(newTimeEntry.userId),
+        startDate: newTimeEntry.startDate,
+        endDate: newTimeEntry.endDate,
+      };
+      const response = await api.post<ApiResponse<TimeEntryGetDto>>("/api/TimeEntries", payload);
+      if (response.data.data) {
+        setTimeEntries((prev) => [...prev, response.data.data]);
+        showNotification({ message: "Time Entry created!", color: "green" });
+        setIsCreateModalOpen(false);
+        resetForm();
+      }
+    } catch (error) {
+      showNotification({ message: "Error creating time entry", color: "red" });
+    }
+  };
+
+  const handleUpdate = async () => {
+    if (currentId == null) return;
+    try {
+      const payload: TimeEntryUpdateDto = {
+        taskId: Number(newTimeEntry.taskId),
+        userId: Number(newTimeEntry.userId),
+        startDate: newTimeEntry.startDate,
+        endDate: newTimeEntry.endDate,
+      };
+      const response = await api.put<ApiResponse<TimeEntryGetDto>>(`/api/TimeEntries/${currentId}`, payload);
+      if (response.data.data) {
+        setTimeEntries((prev) =>
+          prev.map((entry) => (entry.id === currentId ? response.data.data! : entry))
+        );
+        showNotification({ message: "Time Entry updated!", color: "green" });
+        setIsEditModalOpen(false);
+        resetForm();
+      }
+    } catch (error) {
+      showNotification({ message: "Error updating time entry", color: "red" });
+    }
+  };
+
+  const handleDelete = async (id: number) => {
+    try {
+      await api.delete<ApiResponse<boolean>>(`/api/TimeEntries/${id}`);
+      setTimeEntries((prev) => prev.filter((entry) => entry.id !== id));
+      showNotification({ message: "Time Entry deleted!", color: "green" });
+    } catch (error) {
+      showNotification({ message: "Error deleting time entry", color: "red" });
+    }
+  };
+
+  const openEditModal = (entry: TimeEntryGetDto) => {
+    setNewTimeEntry({
+      taskId: String(entry.taskId),
+      userId: String(entry.userId),
+      startDate: entry.startDate,
+      endDate: entry.endDate,
+    });
+    setCurrentId(entry.id);
+    setIsEditModalOpen(true);
+  };
+
+  const resetForm = () => {
+    setNewTimeEntry({
+      taskId: "",
+      userId: "",
+      startDate: new Date().toISOString(),
+      endDate: new Date().toISOString(),
+    });
+    setCurrentId(null);
+  };
+
+  return (
+    <Container>
+      <Title order={2} style={{ textAlign: "center", margin: "1rem 0" }} my="md">
+        Manage Time Entries
+      </Title>
+      <Group justify="center" mb="xl">
+        <Button onClick={() => { resetForm(); setIsCreateModalOpen(true); }} variant="filled" color="blue">
+          Create Time Entry
+        </Button>
+      </Group>
+
+      {/* CREATE MODAL */}
+      <Modal opened={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)} title="Create Time Entry" centered>
+        <TextInput
+          label="Task ID"
+          type="number"
+          value={newTimeEntry.taskId}
+          onChange={(e) => setNewTimeEntry({ ...newTimeEntry, taskId: e.currentTarget.value })}
+          required
+        />
+        <Space h="md" />
+        <TextInput
+          label="User ID"
+          type="number"
+          value={newTimeEntry.userId}
+          onChange={(e) => setNewTimeEntry({ ...newTimeEntry, userId: e.currentTarget.value })}
+          required
+        />
+        <Space h="md" />
+        <DateTimePicker
+          label="Start Date & Time"
+          value={new Date(newTimeEntry.startDate)}
+          onChange={(date) => setNewTimeEntry({ ...newTimeEntry, startDate: date?.toISOString() || newTimeEntry.startDate })}
+          required
+        />
+        <Space h="md" />
+        <DateTimePicker
+          label="End Date & Time"
+          value={new Date(newTimeEntry.endDate)}
+          onChange={(date) => setNewTimeEntry({ ...newTimeEntry, endDate: date?.toISOString() || newTimeEntry.endDate })}
+          required
+        />
+        <Space h="md" />
+        <Button onClick={handleCreate} color="green" fullWidth>
+          Create
+        </Button>
+      </Modal>
+
+      {/* EDIT MODAL */}
+      <Modal opened={isEditModalOpen} onClose={() => setIsEditModalOpen(false)} title="Edit Time Entry" centered>
+        <TextInput
+          label="Task ID"
+          type="number"
+          value={newTimeEntry.taskId}
+          onChange={(e) => setNewTimeEntry({ ...newTimeEntry, taskId: e.currentTarget.value })}
+          required
+        />
+        <Space h="md" />
+        <TextInput
+          label="User ID"
+          type="number"
+          value={newTimeEntry.userId}
+          onChange={(e) => setNewTimeEntry({ ...newTimeEntry, userId: e.currentTarget.value })}
+          required
+        />
+        <Space h="md" />
+        <DateTimePicker
+          label="Start Date & Time"
+          value={new Date(newTimeEntry.startDate)}
+          onChange={(date) => setNewTimeEntry({ ...newTimeEntry, startDate: date?.toISOString() || newTimeEntry.startDate })}
+          required
+        />
+        <Space h="md" />
+        <DateTimePicker
+          label="End Date & Time"
+          value={new Date(newTimeEntry.endDate)}
+          onChange={(date) => setNewTimeEntry({ ...newTimeEntry, endDate: date?.toISOString() || newTimeEntry.endDate })}
+          required
+        />
+        <Space h="md" />
+        <Button onClick={handleUpdate} color="blue" fullWidth>
+          Update
+        </Button>
+      </Modal>
+
+      <Space h="xl" />
+
+      {/* Cards View */}
+      <SimpleGrid cols={3} spacing="lg">
+        {timeEntries.map((entry) => (
+          <Card key={entry.id} shadow="md" padding="lg" radius="md" withBorder>
+            <Title order={4}>Entry #{entry.id}</Title>
+            <p><strong>Task ID:</strong> {entry.taskId}</p>
+            <p><strong>User ID:</strong> {entry.userId}</p>
+            <p><strong>Start:</strong> {new Date(entry.startDate).toLocaleString()}</p>
+            <p><strong>End:</strong> {new Date(entry.endDate).toLocaleString()}</p>
+
+            <Group mt="md" grow>
+              <Button variant="light" color="yellow" onClick={() => openEditModal(entry)}>
+                Edit
+              </Button>
+              <Button variant="light" color="red" onClick={() => handleDelete(entry.id)}>
+                Delete
+              </Button>
+            </Group>
+          </Card>
+        ))}
+      </SimpleGrid>
+
+      <Divider my="xl" />
+    </Container>
+  );
+};
+
+export default TimeEntries;

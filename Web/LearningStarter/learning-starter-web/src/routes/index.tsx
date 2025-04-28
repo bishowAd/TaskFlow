@@ -12,4 +12,5 @@ export const routes = {
   projectUpdate: '/projects/:id',
   projectCreate: '/projects/create',
   ProjectDelete: '/projects/delete/:id',
+  timeentry: `/timeentry`
 };
