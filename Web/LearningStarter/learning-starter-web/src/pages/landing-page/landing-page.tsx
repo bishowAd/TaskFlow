@@ -1,54 +1,48 @@
 import { faPlus } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { BackgroundImage, Box, Button, Container, Space, Text, Title, useMantineColorScheme } from "@mantine/core";
+import { Box, Button, Container, Space, Text, Title, useMantineColorScheme } from "@mantine/core";
 import { createStyles } from "@mantine/emotion";
 import { routes } from "../../routes";
 import { useNavigate } from "react-router-dom";
-import TaskFlowLight from "../../assets/TaskFlowLight.webp";
-import TaskFlowDark from "../../assets/TaskFlowDark.png";
 
-//This is a basic Component, and since it is used inside of
-//'../../routes/config.tsx' line 31, that also makes it a page
 export const LandingPage = () => {
   const { classes } = useStyles();
-   const navigate = useNavigate();
-   const { colorScheme } = useMantineColorScheme();
-const isDark = colorScheme === 'dark';
+  const navigate = useNavigate();
+  const { colorScheme } = useMantineColorScheme();
+  const isDark = colorScheme === 'dark';
 
   return (
-    <Container className={classes.homePageContainer} size={"md"}>
-       <Box maw={700} mx="auto">
-  <BackgroundImage
-    w={800}
-    src={isDark ? TaskFlowDark : TaskFlowLight}
-    radius="sm"
-    style={{ width: 800, height: 500 }}
-    p="md"
-  >
-  </BackgroundImage>
-</Box>
-<Box
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: '0.5 rem' ,
-        marginTop: '1.5rem', 
-      }}
-    >
-    <Button leftSection={<FontAwesomeIcon icon={faPlus} />}
-        onClick={() => navigate(routes.projectCreate)}
-        size="md"
-      >
-       New Project
-       </Button>
-       <Space h="md"/>
+    <div className={classes.homePageContainer}>
+      <Container size="md">
+        <Box className={classes.centeredContent}>
+          <Title className={classes.mainTitle}>
+            TaskFlow
+          </Title>
+          <Text className={classes.subtitle}>
+            Organize. Prioritize. Succeed.
+          </Text>
 
-       <Button onClick={() => navigate(routes.myTasks)}
-        size="md"> My Tasks </Button>
-       </Box>
+          <Box className={classes.buttonGroup}>
+            <Button 
+              className={classes.createButton} 
+              leftSection={<FontAwesomeIcon icon={faPlus} />} 
+              onClick={() => navigate(routes.projectCreate)}
+              size="lg"
+            >
+              New Project
+            </Button>
 
-    </Container>
+            <Button 
+              className={classes.tasksButton} 
+              onClick={() => navigate(routes.myTasks)}
+              size="lg"
+            >
+              My Tasks
+            </Button>
+          </Box>
+        </Box>
+      </Container>
+    </div>
   );
 };
 
@@ -56,18 +50,52 @@ const useStyles = createStyles((theme) => ({
   homePageContainer: {
     width: '100vw',
     height: '100vh',
-  },
-  fullImage: {
-    width: '100%',
-    height: '100%',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#f4f6f8", // Light background for better contrast
+    fontFamily: " 'Montserrat', sans-serif",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
   },
   centeredContent: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'center',
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "2rem",
+  },
+  mainTitle: {
+    fontSize: "7rem",
+    fontWeight: 900,
+    textAlign: "center",
+    color: "#1a1a1a",
+    fontFamily: "'Montserrat', sans-serif",
+  },
+  subtitle: {
+    fontSize: "2rem",
+    color: "#555",
+    textAlign: "center",
+    maxWidth: "500px",
+    fontFamily: "'Nunito', sans-serif",
+  },
+  buttonGroup: {
+    display: "flex",
+    flexDirection: "row",
+    gap: "1.5rem",
+    marginTop: "2rem",
+  },
+  createButton: {
+    borderRadius: "30px",
+    fontWeight: "normal",
+    backgroundColor: "#b20030",
+    "&:hover": {
+      backgroundColor: "#0052CC",
+    },
+  },
+  tasksButton: {
+    borderRadius: "30px",
+    fontWeight: "normal",
+    backgroundColor: "#003333",
+    "&:hover": {
+      backgroundColor: "#009624",
+    },
   },
 }));
-

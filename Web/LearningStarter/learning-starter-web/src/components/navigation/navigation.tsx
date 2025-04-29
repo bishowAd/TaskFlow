@@ -81,12 +81,12 @@ const navigation: NavigationItem[] = [
       to: routes.sprintPage,
     }
 
-  }
-    text: "Time Entries",
+  },
+   { text: "Time Entries",
     hide: false,
     nav: {
       to: routes.timeentry,
-    },
+    }
   },
 ];
 

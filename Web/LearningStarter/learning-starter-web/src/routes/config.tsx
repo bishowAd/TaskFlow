@@ -2,7 +2,7 @@ import { Route, Routes as Switch, Navigate } from "react-router-dom";
 import { LandingPage } from "../pages/landing-page/landing-page";
 import { NotFoundPage } from "../pages/not-found";
 import { useUser } from "../authentication/use-auth";
-import { UserPage } from "../pages/user-page/user-page";
+import { UserSignUp } from "../pages/user-page/user-page";
 import { PageWrapper } from "../components/page-wrapper/page-wrapper";
 import { routes } from ".";
 import { Task } from "../pages/task-page/task-page";
@@ -29,7 +29,7 @@ export const Routes = () => {
           {/* When path === / render LandingPage */}
           <Route path={routes.home} element={<LandingPage />} />
           {/* When path === /iser render UserPage */}
-          <Route path={routes.user} element={<UserPage />} />
+          <Route path={routes.user} element={<UserSignUp />} />
           <Route path={routes.projectListing} element={<ProjectListing />} />
           <Route path={routes.projectUpdate} element={<ProjectUpdate />} />
           <Route path={routes.projectCreate} element={<ProjectCreate />} />

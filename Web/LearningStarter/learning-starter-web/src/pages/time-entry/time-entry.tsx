@@ -23,12 +23,14 @@ export interface TimeEntryGetDto {
   startDate: string;
   endDate: string;
 }
+
 export interface TimeEntryCreateDto {
   taskId: number;
   userId: number;
   startDate: string;
   endDate: string;
 }
+
 export interface TimeEntryUpdateDto {
   taskId: number;
   userId: number;
@@ -48,6 +50,10 @@ export const TimeEntries = () => {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [currentId, setCurrentId] = useState<number | null>(null);
 
+  const [selectedUserId, setSelectedUserId] = useState<string>("");
+  const [selectedTaskId, setSelectedTaskId] = useState<string>("");
+  const [clockInTime, setClockInTime] = useState<Date | null>(null);
+
   useEffect(() => {
     fetchTimeEntries();
   }, []);
@@ -62,6 +68,48 @@ export const TimeEntries = () => {
       showNotification({ message: "Error fetching time entries", color: "red" });
       console.error(error);
     }
+  };
+
+  const handleClockIn = () => {
+    if (!selectedUserId || !selectedTaskId) {
+      showNotification({ message: "Please select User ID and Task ID!", color: "red" });
+      return;
+    }
+    setClockInTime(new Date());
+    showNotification({ message: "Clocked In!", color: "green" });
+  };
+
+  const handleClockOut = async () => {
+    if (!clockInTime) {
+      showNotification({ message: "You must clock in first!", color: "red" });
+      return;
+    }
+
+    const now = new Date();
+    const payload: TimeEntryCreateDto = {
+      userId: Number(selectedUserId),
+      taskId: Number(selectedTaskId),
+      startDate: clockInTime.toISOString(),
+      endDate: now.toISOString(),
+    };
+
+    try {
+      const response = await api.post<ApiResponse<TimeEntryGetDto>>("/api/TimeEntries", payload);
+      if (response.data.data) {
+        setTimeEntries((prev) => [...prev, response.data.data]);
+        showNotification({ message: "Clocked Out and entry saved!", color: "blue" });
+      }
+      resetClockForm();
+    } catch (error) {
+      showNotification({ message: "Error saving time entry", color: "red" });
+      console.error(error);
+    }
+  };
+
+  const resetClockForm = () => {
+    setClockInTime(null);
+    setSelectedUserId("");
+    setSelectedTaskId("");
   };
 
   const handleCreate = async () => {
@@ -143,9 +191,48 @@ export const TimeEntries = () => {
       <Title order={2} style={{ textAlign: "center", margin: "1rem 0" }} my="md">
         Manage Time Entries
       </Title>
+
+      {/* CLOCK IN / CLOCK OUT CARD */}
+      <Card shadow="sm" padding="lg" radius="md" withBorder mb="lg">
+        <Title order={4} mb="md">Clock In / Clock Out</Title>
+
+        <TextInput
+          label="User ID"
+          placeholder="Enter User ID"
+          value={selectedUserId}
+          onChange={(e) => setSelectedUserId(e.currentTarget.value)}
+          required
+        />
+        <Space h="md" />
+
+        <TextInput
+          label="Task ID"
+          placeholder="Enter Task ID"
+          value={selectedTaskId}
+          onChange={(e) => setSelectedTaskId(e.currentTarget.value)}
+          required
+        />
+        <Space h="md" />
+
+        {clockInTime ? (
+          <Button color="red" fullWidth onClick={handleClockOut}>
+            Clock Out
+          </Button>
+        ) : (
+          <Button color="green" fullWidth onClick={handleClockIn}>
+            Clock In
+          </Button>
+        )}
+      </Card>
+
+      {/* MANUAL CREATE ENTRY BUTTON */}
       <Group justify="center" mb="xl">
-        <Button onClick={() => { resetForm(); setIsCreateModalOpen(true); }} variant="filled" color="blue">
-          Create Time Entry
+        <Button
+          onClick={() => { resetForm(); setIsCreateModalOpen(true); }}
+          variant="filled"
+          color="blue"
+        >
+          Create Manual Entry
         </Button>
       </Group>
 
@@ -225,7 +312,7 @@ export const TimeEntries = () => {
 
       <Space h="xl" />
 
-      {/* Cards View */}
+      {/* Time Entry Cards */}
       <SimpleGrid cols={3} spacing="lg">
         {timeEntries.map((entry) => (
           <Card key={entry.id} shadow="md" padding="lg" radius="md" withBorder>
@@ -234,14 +321,17 @@ export const TimeEntries = () => {
             <p><strong>User ID:</strong> {entry.userId}</p>
             <p><strong>Start:</strong> {new Date(entry.startDate).toLocaleString()}</p>
             <p><strong>End:</strong> {new Date(entry.endDate).toLocaleString()}</p>
+            <p><strong>Duration:</strong> {
+              Math.round((new Date(entry.endDate).getTime() - new Date(entry.startDate).getTime()) / 60000)
+            } minutes</p>
 
             <Group mt="md" grow>
               <Button variant="light" color="yellow" onClick={() => openEditModal(entry)}>
                 Edit
               </Button>
-              <Button variant="light" color="red" onClick={() => handleDelete(entry.id)}>
+              {/* <Button variant="light" color="red" onClick={() => handleDelete(entry.id)}>
                 Delete
-              </Button>
+              </Button> */}
             </Group>
           </Card>
         ))}
