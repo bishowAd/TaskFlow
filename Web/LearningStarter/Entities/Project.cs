@@ -15,6 +15,9 @@ public class Project
     public string Description { get; set; }
     public DateTimeOffset CreateDate { get; set; }
     public DateTimeOffset UpdateDate { get; set; }
+    public DateTime EndDate { get; set; }
+    
+    public bool IsCompleted { get; set; }
     
     public ICollection<ProjectUser> ProjectUsers { get; set; }
     public ICollection<ProjectOwner> ProjectOwners { get; set; }
@@ -29,12 +32,19 @@ public class ProjectCreateDto
     public string Name { get; set; }
     public string Description { get; set; } 
     
+    public DateTimeOffset CreateDate { get; set; }
+    
+    public bool IsCompleted { get; set; }
+    public DateTime EndDate { get; set; }
+    
 }
 
 public class ProjectUpdateDto
 {
     public string Name { get; set; }
     public string Description { get; set; } 
+    public bool IsCompleted { get; set; } 
+    public DateTime EndDate { get; set; }
 }
 
 public class ProjectGetDto
@@ -43,7 +53,10 @@ public class ProjectGetDto
     public string Name { get; set; }
     public string Description { get; set; }
     public DateTimeOffset CreateDate { get; set; }
+    public bool IsCompleted { get; set; }
     public DateTimeOffset UpdateDate { get; set; }
+    
+    public DateTime EndDate { get; set; }
   
 }
 public class ProjectEntityConfiguration : IEntityTypeConfiguration<Project>
