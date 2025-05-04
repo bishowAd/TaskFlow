@@ -53,13 +53,17 @@ export type ProjectGetDto ={
   description: string;
   createDate: string; 
   updateDate: string;
+  endDate: string;
+  isCompleted: boolean;
 }
 export type ProjectCreateUpdateDto ={
   name: string;
   description: string;
   createDate: string;
   updateDate: string;
-}
+  endDate: string;
+  isCompleted: boolean;
+};
 export type SprintGetDto = {
   id: number;
   name: string;
