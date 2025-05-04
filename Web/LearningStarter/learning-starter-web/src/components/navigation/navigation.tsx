@@ -176,12 +176,12 @@ export const PrimaryNavigation: React.FC<PrimaryNavigationProps> = ({
       <Container style={{backgroundColor: "#1d2127"}}  px={20} fluid m={0}>
       <Flex direction="row" align="center" justify="space-between" style={{ height: NAVBAR_HEIGHT }}>
   {/* Left: Logo */}
-  <Flex style={{ width: "20%" }} align="center">
+  <Flex style={{ width: "30%" }} align="center">
     <NavLink to={routes.root}>
       <Image
         className={classes.logo}
-        w={60}
-        h={50}
+        w={100}
+        h={100}
         radius="sm"
         fallbackSrc="https://placehold.co/600x400?text=Placeholder"
         src={logo}

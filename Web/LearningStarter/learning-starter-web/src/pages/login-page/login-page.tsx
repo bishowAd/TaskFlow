@@ -1,18 +1,23 @@
-import { ApiResponse } from "../../constants/types";
-import { useAsyncFn } from "react-use";
-import { PageWrapper } from "../../components/page-wrapper/page-wrapper";
-import { FormErrors, useForm } from "@mantine/form";
 import {
-  Alert,
   Button,
   Container,
-  Input,
   Text,
+  TextInput,
+  PasswordInput,
+  Divider,
+  Anchor,
+  Stack,
+  Paper,
 } from "@mantine/core";
-import api from "../../config/axios";
+import { useForm, FormErrors } from "@mantine/form";
+import { useAsyncFn } from "react-use";
 import { showNotification } from "@mantine/notifications";
+import { PageWrapper } from "../../components/page-wrapper/page-wrapper";
+import api from "../../config/axios";
+import { ApiResponse } from "../../constants/types";
 import { createStyles } from "@mantine/emotion";
-import { LandingPage } from "../landing-page/landing-page";
+import { routes } from "../../routes";
+import { useNavigate } from "react-router-dom";
 
 type LoginRequest = {
   userName: string;
@@ -21,16 +26,9 @@ type LoginRequest = {
 
 type LoginResponse = ApiResponse<boolean>;
 
-//This is a *fairly* basic form
-//The css used in here is a good example of how flexbox works in css
-//For more info on flexbox: https://css-tricks.com/snippets/css/a-guide-to-flexbox/
-export const LoginPage = ({
-  fetchCurrentUser,
-}: {
-  fetchCurrentUser: () => void;
-}) => {
-  const styles = useStyles();
-  const {classes} = styles;
+export const LoginPage = ({ fetchCurrentUser }: { fetchCurrentUser: () => void }) => {
+  const { classes } = useStyles();
+  const navigate = useNavigate();
 
   const form = useForm<LoginRequest>({
     initialValues: {
@@ -38,84 +36,114 @@ export const LoginPage = ({
       password: "",
     },
     validate: {
-      userName: (value) =>
-        value.length <= 0 ? "Username must not be empty" : null,
-      password: (value) =>
-        value.length <= 0 ? "Password must not be empty" : null,
+      userName: (value) => (!value ? "Username must not be empty" : null),
+      password: (value) => (!value ? "Password must not be empty" : null),
     },
   });
 
   const [, submitLogin] = useAsyncFn(async (values: LoginRequest) => {
-
     const response = await api.post<LoginResponse>(`/api/authenticate`, values);
     if (response.data.hasErrors) {
-      const formErrors: FormErrors = response.data.errors.reduce(
-        (prev, curr) => {
-          Object.assign(prev, { [curr.property]: curr.message });
-          return prev;
-        },
-        {} as FormErrors
-      );
+      const formErrors: FormErrors = response.data.errors.reduce((prev, curr) => {
+        Object.assign(prev, { [curr.property]: curr.message });
+        return prev;
+      }, {} as FormErrors);
       form.setErrors(formErrors);
     }
 
     if (response.data.data) {
       showNotification({ message: "Successfully Logged In!", color: "green" });
-      
+      fetchCurrentUser();
     }
   }, []);
 
   return (
-    <PageWrapper >
-      <Container>
-        <Container px={0}>
-          {form.errors[""] && (
-            <Alert className={classes.generalErrors} color="red">
-              <Text>{form.errors[""]}</Text>
-            </Alert>
-          )}
-          <form onSubmit={form.onSubmit(submitLogin)}>
-            <Container px={0}>
-              <Container className={classes.formField} px={0}>
-                <Container px={0}>
-                  <label htmlFor="userName">Username</label>
-                </Container>
-                <Input {...form.getInputProps("userName")} />
-                <Text c="red">{form.errors["userName"]}</Text>
-              </Container>
-              <Container className={classes.formField} px={0}>
-                <Container px={0}>
-                  <label htmlFor="password">Password</label>
-                </Container>
-                <Input type="password" {...form.getInputProps("password")} />
-                <Text c="red">{form.errors["password"]}</Text>
-              </Container>
-
-              <Container px={0}>
-                <Button className={classes.loginButton} type="submit">
-                  Login
-                </Button>
-              </Container>
-            </Container>
-          </form>
-        </Container>
-      </Container>
+    <PageWrapper>
+      <div className={classes.background}>
+        <div className={classes.wrapper}>
+          <div className={classes.formSection}>
+            <Paper radius="md" p="xl" withBorder style={{ backgroundColor: "#1d2127" }}>
+              <Text size="xl" fw={700} mb="md" c="white">Log In</Text>
+              <Text size="sm" color="dimmed" mb="xl">Welcome back! Please enter your details.</Text>
+              <form onSubmit={form.onSubmit(submitLogin)}>
+                <Stack justify="sm">
+                  <TextInput
+                    placeholder="Email"
+                    {...form.getInputProps("userName")}
+                    error={form.errors.userName}
+                  />
+                  <PasswordInput
+                    placeholder="Password"
+                    {...form.getInputProps("password")}
+                    error={form.errors.password}
+                  />
+                  <Anchor href="#" size="sm" style={{ textAlign: "left" }}>Forgot password?</Anchor>
+                  <Button type="submit" fullWidth color="violet">
+                    Log in
+                  </Button>
+                </Stack>
+              </form>
+              <Divider labelPosition="center" my="lg" />
+              <Text size="sm" style={{ textAlign: "center" }}>
+                Don’t have an account?{" "}
+                <Anchor
+  component="button"
+  onClick={() => navigate("/user")}
+  color="violet"
+  size="sm"
+>
+  Sign Up
+</Anchor>
+              </Text>
+            </Paper>
+          </div>
+          <div className={classes.imageSection}></div>
+        </div>
+      </div>
     </PageWrapper>
   );
 };
 
-const useStyles = createStyles(() => {
-  return {
-    generalErrors: {
-      marginBottom: "8px",
-    },
-
-    loginButton: {
-      marginTop: "8px",
-    },
-
-    formField: {
-      marginBottom: "8px",
-    },
-  };
-});
+const useStyles = createStyles(() => ({
+  wrapper: {
+    height: "100%",
+    display: "flex",
+    justifyContent: "center",
+    width: "100%",
+    maxWidth: "60vw",
+    minHeight: "80vh",
+    borderRadius: "20px",
+    margin: "auto",
+    marginTop: "2%",
+    overflow: "hidden",
+  },
+  background: {
+    minHeight: "100vh",
+    width: "100%",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundImage: "url('/background.jpg')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  },
+  formSection: {
+    flex: 1,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    borderTopLeftRadius: "20px",
+    borderBottomLeftRadius: "20px",
+    padding: "1rem",
+    backgroundColor: "#f8f9fa",
+  },
+  imageSection: {
+    flex: 1,
+    backgroundImage: "url('/loginside.png')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    borderTopRightRadius: "20px",
+    borderBottomRightRadius: "20px",
+    backgroundRepeat: "no-repeat",
+  },
+}));

@@ -15,6 +15,7 @@ import { DateTimePicker } from "@mantine/dates";
 import { showNotification } from "@mantine/notifications";
 import api from "../../config/axios";
 import { ApiResponse } from "../../constants/types";
+import { AppFooter } from "../../components/footer/footer";
 
 export interface TimeEntryGetDto {
   id: number;
@@ -213,158 +214,159 @@ export const TimeEntries = () => {
   };
 
   return (
-    <Container>
-      <Title order={2} style={{ textAlign: "center", margin: "1rem 0" }} my="md">
-        Manage Time Entries
-      </Title>
+    <><div style={{
+      backgroundColor: "#1d2127",
+      marginTop: "2%",
+      marginBottom: "1%",
+      marginLeft: "auto",
+      marginRight: "auto",
+      width: "100%",
+      maxWidth: "90%",
+      borderRadius: "20px",
+      padding: "2vw",
+      justifyContent: "center",
+    }}>
+      <Container>
+        <Title order={2} style={{ textAlign: "center", margin: "1rem 0" }} my="md">
+          Manage Time Entries
+        </Title>
 
-      {/* CLOCK IN / CLOCK OUT CARD */}
-      <Card shadow="sm" padding="lg" radius="md" withBorder mb="lg">
-        <Title order={4} mb="md">Clock In / Clock Out</Title>
+        {/* CLOCK IN / CLOCK OUT CARD */}
+        <Card shadow="sm" padding="lg" radius="md" withBorder mb="lg">
+          <Title order={4} mb="md">Clock In / Clock Out</Title>
 
-        <TextInput
-          label="User ID"
-          placeholder="Enter User ID"
-          value={selectedUserId}
-          onChange={(e) => setSelectedUserId(e.currentTarget.value)}
-          required
-        />
-        <Space h="md" />
+          <TextInput
+            label="User ID"
+            placeholder="Enter User ID"
+            value={selectedUserId}
+            onChange={(e) => setSelectedUserId(e.currentTarget.value)}
+            required />
+          <Space h="md" />
 
-        <TextInput
-          label="Task ID"
-          placeholder="Enter Task ID"
-          value={selectedTaskId}
-          onChange={(e) => setSelectedTaskId(e.currentTarget.value)}
-          required
-        />
-        <Space h="md" />
+          <TextInput
+            label="Task ID"
+            placeholder="Enter Task ID"
+            value={selectedTaskId}
+            onChange={(e) => setSelectedTaskId(e.currentTarget.value)}
+            required />
+          <Space h="md" />
 
-        {clockInTime ? (
-          <Button color="red" fullWidth onClick={handleClockOut}>
-            Clock Out
+          {clockInTime ? (
+            <Button color="red" fullWidth onClick={handleClockOut}>
+              Clock Out
+            </Button>
+          ) : (
+            <Button color="green" fullWidth onClick={handleClockIn}>
+              Clock In
+            </Button>
+          )}
+        </Card>
+
+        {/* MANUAL CREATE ENTRY BUTTON */}
+        <Group justify="center" mb="xl">
+          <Button
+            onClick={() => { resetForm(); setIsCreateModalOpen(true); } }
+            variant="filled"
+            color="blue"
+          >
+            Create Manual Entry
           </Button>
-        ) : (
-          <Button color="green" fullWidth onClick={handleClockIn}>
-            Clock In
+        </Group>
+
+        {/* CREATE MODAL */}
+        <Modal opened={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)} title="Create Time Entry" centered>
+          <TextInput
+            label="Task ID"
+            type="number"
+            value={newTimeEntry.taskId}
+            onChange={(e) => setNewTimeEntry({ ...newTimeEntry, taskId: e.currentTarget.value })}
+            required />
+          <Space h="md" />
+          <TextInput
+            label="User ID"
+            type="number"
+            value={newTimeEntry.userId}
+            onChange={(e) => setNewTimeEntry({ ...newTimeEntry, userId: e.currentTarget.value })}
+            required />
+          <Space h="md" />
+          <DateTimePicker
+            label="Start Date & Time"
+            value={new Date(newTimeEntry.startDate)}
+            onChange={(date) => setNewTimeEntry({ ...newTimeEntry, startDate: date?.toISOString() || newTimeEntry.startDate })}
+            required />
+          <Space h="md" />
+          <DateTimePicker
+            label="End Date & Time"
+            value={new Date(newTimeEntry.endDate)}
+            onChange={(date) => setNewTimeEntry({ ...newTimeEntry, endDate: date?.toISOString() || newTimeEntry.endDate })}
+            required />
+          <Space h="md" />
+          <Button onClick={handleCreate} color="green" fullWidth>
+            Create
           </Button>
-        )}
-      </Card>
+        </Modal>
 
-      {/* MANUAL CREATE ENTRY BUTTON */}
-      <Group justify="center" mb="xl">
-        <Button
-          onClick={() => { resetForm(); setIsCreateModalOpen(true); }}
-          variant="filled"
-          color="blue"
-        >
-          Create Manual Entry
-        </Button>
-      </Group>
+        {/* EDIT MODAL */}
+        <Modal opened={isEditModalOpen} onClose={() => setIsEditModalOpen(false)} title="Edit Time Entry" centered>
+          <TextInput
+            label="Task ID"
+            type="number"
+            value={newTimeEntry.taskId}
+            onChange={(e) => setNewTimeEntry({ ...newTimeEntry, taskId: e.currentTarget.value })}
+            required />
+          <Space h="md" />
+          <TextInput
+            label="User ID"
+            type="number"
+            value={newTimeEntry.userId}
+            onChange={(e) => setNewTimeEntry({ ...newTimeEntry, userId: e.currentTarget.value })}
+            required />
+          <Space h="md" />
+          <DateTimePicker
+            label="Start Date & Time"
+            value={new Date(newTimeEntry.startDate)}
+            onChange={(date) => setNewTimeEntry({ ...newTimeEntry, startDate: date?.toISOString() || newTimeEntry.startDate })}
+            required />
+          <Space h="md" />
+          <DateTimePicker
+            label="End Date & Time"
+            value={new Date(newTimeEntry.endDate)}
+            onChange={(date) => setNewTimeEntry({ ...newTimeEntry, endDate: date?.toISOString() || newTimeEntry.endDate })}
+            required />
+          <Space h="md" />
+          <Button onClick={handleUpdate} color="blue" fullWidth>
+            Update
+          </Button>
+        </Modal>
 
-      {/* CREATE MODAL */}
-      <Modal opened={isCreateModalOpen} onClose={() => setIsCreateModalOpen(false)} title="Create Time Entry" centered>
-        <TextInput
-          label="Task ID"
-          type="number"
-          value={newTimeEntry.taskId}
-          onChange={(e) => setNewTimeEntry({ ...newTimeEntry, taskId: e.currentTarget.value })}
-          required
-        />
-        <Space h="md" />
-        <TextInput
-          label="User ID"
-          type="number"
-          value={newTimeEntry.userId}
-          onChange={(e) => setNewTimeEntry({ ...newTimeEntry, userId: e.currentTarget.value })}
-          required
-        />
-        <Space h="md" />
-        <DateTimePicker
-          label="Start Date & Time"
-          value={new Date(newTimeEntry.startDate)}
-          onChange={(date) => setNewTimeEntry({ ...newTimeEntry, startDate: date?.toISOString() || newTimeEntry.startDate })}
-          required
-        />
-        <Space h="md" />
-        <DateTimePicker
-          label="End Date & Time"
-          value={new Date(newTimeEntry.endDate)}
-          onChange={(date) => setNewTimeEntry({ ...newTimeEntry, endDate: date?.toISOString() || newTimeEntry.endDate })}
-          required
-        />
-        <Space h="md" />
-        <Button onClick={handleCreate} color="green" fullWidth>
-          Create
-        </Button>
-      </Modal>
+        <Space h="xl" />
 
-      {/* EDIT MODAL */}
-      <Modal opened={isEditModalOpen} onClose={() => setIsEditModalOpen(false)} title="Edit Time Entry" centered>
-        <TextInput
-          label="Task ID"
-          type="number"
-          value={newTimeEntry.taskId}
-          onChange={(e) => setNewTimeEntry({ ...newTimeEntry, taskId: e.currentTarget.value })}
-          required
-        />
-        <Space h="md" />
-        <TextInput
-          label="User ID"
-          type="number"
-          value={newTimeEntry.userId}
-          onChange={(e) => setNewTimeEntry({ ...newTimeEntry, userId: e.currentTarget.value })}
-          required
-        />
-        <Space h="md" />
-        <DateTimePicker
-          label="Start Date & Time"
-          value={new Date(newTimeEntry.startDate)}
-          onChange={(date) => setNewTimeEntry({ ...newTimeEntry, startDate: date?.toISOString() || newTimeEntry.startDate })}
-          required
-        />
-        <Space h="md" />
-        <DateTimePicker
-          label="End Date & Time"
-          value={new Date(newTimeEntry.endDate)}
-          onChange={(date) => setNewTimeEntry({ ...newTimeEntry, endDate: date?.toISOString() || newTimeEntry.endDate })}
-          required
-        />
-        <Space h="md" />
-        <Button onClick={handleUpdate} color="blue" fullWidth>
-          Update
-        </Button>
-      </Modal>
+        {/* Time Entry Cards */}
+        <SimpleGrid cols={3} spacing="lg">
+          {timeEntries.map((entry) => (
+            <Card key={entry.id} shadow="md" padding="lg" radius="md" withBorder>
+              <Title order={4}>Entry #{entry.id}</Title>
+              <p><strong>Task ID:</strong> {entry.taskId}</p>
+              <p><strong>User ID:</strong> {entry.userId}</p>
+              <p><strong>Start:</strong> {new Date(entry.startDate).toLocaleString()}</p>
+              <p><strong>End:</strong> {new Date(entry.endDate).toLocaleString()}</p>
+              <p><strong>Duration:</strong> {Math.round((new Date(entry.endDate).getTime() - new Date(entry.startDate).getTime()) / 60000)} minutes</p>
 
-      <Space h="xl" />
+              <Group mt="md" grow>
+                <Button variant="light" color="yellow" onClick={() => openEditModal(entry)}>
+                  Edit
+                </Button>
+                {/* <Button variant="light" color="red" onClick={() => handleDelete(entry.id)}>
+              Delete
+            </Button> */}
+              </Group>
+            </Card>
+          ))}
+        </SimpleGrid>
 
-      {/* Time Entry Cards */}
-      <SimpleGrid cols={3} spacing="lg">
-        {timeEntries.map((entry) => (
-          <Card key={entry.id} shadow="md" padding="lg" radius="md" withBorder>
-            <Title order={4}>Entry #{entry.id}</Title>
-            <p><strong>Task ID:</strong> {entry.taskId}</p>
-            <p><strong>User ID:</strong> {entry.userId}</p>
-            <p><strong>Start:</strong> {new Date(entry.startDate).toLocaleString()}</p>
-            <p><strong>End:</strong> {new Date(entry.endDate).toLocaleString()}</p>
-            <p><strong>Duration:</strong> {
-              Math.round((new Date(entry.endDate).getTime() - new Date(entry.startDate).getTime()) / 60000)
-            } minutes</p>
-
-            <Group mt="md" grow>
-              <Button variant="light" color="yellow" onClick={() => openEditModal(entry)}>
-                Edit
-              </Button>
-              {/* <Button variant="light" color="red" onClick={() => handleDelete(entry.id)}>
-                Delete
-              </Button> */}
-            </Group>
-          </Card>
-        ))}
-      </SimpleGrid>
-
-      <Divider my="xl" />
-    </Container>
+        <Divider my="xl" />
+      </Container>
+    </div><AppFooter></AppFooter></>
   );
 };
 

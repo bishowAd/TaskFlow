@@ -171,7 +171,7 @@ export const UserSignUp = () => {
       </Container>
 
       {/* List of users */}
-      <Space h="xl" />
+      {/* <Space h="xl" />
       <Text size="xl" fw={700} color="white" mb="md" style={{ textAlign: "center", margin: "1rem 0" }}>
         Registered Users
       </Text>
@@ -191,7 +191,7 @@ export const UserSignUp = () => {
             </Card>
           </Grid.Col>
         ))}
-      </Grid>
+      </Grid> */}
     </Container>
   );
 };
