@@ -17,7 +17,7 @@ import api from "../../config/axios";
 import { ApiResponse } from "../../constants/types";
 import { createStyles } from "@mantine/emotion";
 import { routes } from "../../routes";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 type LoginRequest = {
   userName: string;
@@ -95,7 +95,7 @@ export const LoginPage = ({ fetchCurrentUser }: { fetchCurrentUser: () => void }
   color="violet"
   size="sm"
 >
-  Sign Up
+ 
 </Anchor>
               </Text>
             </Paper>

@@ -21,41 +21,42 @@ import { TaskDetails } from "../pages/task-page/task-detail";
 
 
 export const Routes = () => {
-
   const user = useUser();
+
   return (
     <>
-      {/* The page wrapper is what shows the NavBar at the top, it is around all pages inside of here. */}
-      <PageWrapper user={user}>
-        <Switch>
-          {/* When path === / render LandingPage */}
-          <Route path={routes.home} element={<LandingPage />} />
-          {/* When path === /iser render UserPage */}
-          <Route path={routes.user} element={<UserSignUp />} />
-          <Route path={routes.projectListing} element={<ProjectListing />} />
-          <Route path={routes.projectUpdate} element={<ProjectUpdate />} />
-          <Route path={routes.projectCreate} element={<ProjectCreate />} />
-          <Route path={routes.projectTasks} element={<ProjectTasks />} />
-          <Route path={routes.myTasks} element={<MyTasks />} />
-          <Route path={routes.sprintTasks} element={<SprintTasks />} />
-          <Route path={routes.taskDetails} element={<TaskDetails />} />
+      <Switch>
+        {/* PUBLIC ROUTE: Signup Page */}
+        <Route path={routes.user} element={<UserSignUp />} />
 
-
-          <Route path={routes.task} element={<Task />} />
-          <Route path={routes.taskCreate} element={<TaskCreate />} />
-          <Route path={routes.taskUpdate} element={<TaskUpdate />} />
-          {/* Going to route "localhost:5001/" will go to homepage */}
-          <Route path={routes.root} element={<Navigate to={routes.home} />} />
-          
-         
-          <Route path={routes.timeentry} element={<TimeEntries/>}/>
-          <Route path={routes.sprintPage} element={<SprintPage />} />
-          <Route path={routes.sprintUpdate} element={<SprintUpdate/>} />
-          {/* This should always come last.  
-            If the path has no match, show page not found */}
-          <Route path="*" element={<NotFoundPage />} />
-        </Switch>
-      </PageWrapper>
+        {/* PROTECTED ROUTES: Require Auth, include navbar */}
+        <Route
+          path="*"
+          element={
+            <PageWrapper user={user}>
+              <Switch>
+                <Route path={routes.home} element={<LandingPage />} />
+                <Route path={routes.projectListing} element={<ProjectListing />} />
+                <Route path={routes.projectUpdate} element={<ProjectUpdate />} />
+                <Route path={routes.projectCreate} element={<ProjectCreate />} />
+                <Route path={routes.projectTasks} element={<ProjectTasks />} />
+                <Route path={routes.myTasks} element={<MyTasks />} />
+                <Route path={routes.sprintTasks} element={<SprintTasks />} />
+                <Route path={routes.taskDetails} element={<TaskDetails />} />
+                <Route path={routes.task} element={<Task />} />
+                <Route path={routes.taskCreate} element={<TaskCreate />} />
+                <Route path={routes.taskUpdate} element={<TaskUpdate />} />
+                <Route path={routes.timeentry} element={<TimeEntries />} />
+                <Route path={routes.sprintPage} element={<SprintPage />} />
+                <Route path={routes.sprintUpdate} element={<SprintUpdate />} />
+                <Route path={routes.root} element={<Navigate to={routes.home} />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Switch>
+            </PageWrapper>
+          }
+        />
+      </Switch>
     </>
   );
 };
+

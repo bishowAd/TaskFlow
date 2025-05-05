@@ -144,6 +144,8 @@ public class ProjectsController : ControllerBase
         projectToUpdate.Name = updateDto.Name;
         projectToUpdate.Description = updateDto.Description;
         projectToUpdate.UpdateDate = DateTimeOffset.Now;
+        projectToUpdate.EndDate = updateDto.EndDate;
+        projectToUpdate.IsCompleted = updateDto.IsCompleted;
         _dataContext.SaveChanges();
 
         var projectToReturn = new ProjectGetDto
