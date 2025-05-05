@@ -1,4 +1,3 @@
-import { ProjectDelete } from "../pages/projects-page/project-delete";
 import { ProjectListing } from "../pages/projects-page/project-listing";
 import { MyTasks } from "../pages/task-page/my-task";
 
@@ -19,6 +18,5 @@ export const routes = {
   projectTasks: "/projects/:id/tasks",
   myTasks: "/mytasks",
   timeentry: `/timeentry`,
-  sprintTasks: "/sprints/:id/tasks",
-  taskDetails: "/tasks/:id/details",
+
 };

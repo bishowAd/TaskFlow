@@ -40,7 +40,7 @@ export const LoginPage = ({ fetchCurrentUser }: { fetchCurrentUser: () => void }
       password: (value) => (!value ? "Password must not be empty" : null),
     },
   });
-
+  const navigate = useNavigate();
   const [, submitLogin] = useAsyncFn(async (values: LoginRequest) => {
     const response = await api.post<LoginResponse>(`/api/authenticate`, values);
     if (response.data.hasErrors) {
@@ -56,6 +56,10 @@ export const LoginPage = ({ fetchCurrentUser }: { fetchCurrentUser: () => void }
       fetchCurrentUser();
     }
   }, []);
+
+  function navigates(user: string): void {
+    throw new Error("Function not implemented.");
+  }
 
   return (
     <PageWrapper>

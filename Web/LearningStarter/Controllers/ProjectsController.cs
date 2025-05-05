@@ -32,6 +32,8 @@ public class ProjectsController : ControllerBase
                 Description = project.Description,
                 CreateDate = project.CreateDate,
                 UpdateDate = project.UpdateDate,
+                EndDate = project.EndDate,
+                IsCompleted = project.IsCompleted,
             })
             .ToList();
         response.Data = data;
@@ -53,7 +55,9 @@ public class ProjectsController : ControllerBase
             Name = project.Name,
             Description = project.Description,
             CreateDate = project.CreateDate,
-            UpdateDate = project.UpdateDate
+            UpdateDate = project.UpdateDate,
+            EndDate = project.EndDate,
+            IsCompleted = project.IsCompleted,
         })
             .FirstOrDefault();
         response.Data = data;
@@ -84,7 +88,9 @@ public class ProjectsController : ControllerBase
             Name = createDto.Name,
             Description = createDto.Description,
             CreateDate = DateTimeOffset.Now,
-            UpdateDate = DateTimeOffset.Now
+            UpdateDate = DateTimeOffset.Now,
+            EndDate = createDto.EndDate,
+            IsCompleted = createDto.IsCompleted
         };
         _dataContext.Set<Project>().Add(projectToCreate);
         _dataContext.SaveChanges();
@@ -95,7 +101,9 @@ public class ProjectsController : ControllerBase
             Name = projectToCreate.Name,
             Description = projectToCreate.Description,
             CreateDate = projectToCreate.CreateDate,
-            UpdateDate = projectToCreate.UpdateDate
+            UpdateDate = projectToCreate.UpdateDate,
+            EndDate = projectToCreate.EndDate,
+            IsCompleted = projectToCreate.IsCompleted,
         };
         response.Data = projectToReturn;
         return Created("", response);
@@ -144,7 +152,9 @@ public class ProjectsController : ControllerBase
             Name = projectToUpdate.Name,
             Description = projectToUpdate.Description,
             CreateDate = projectToUpdate.CreateDate,
-            UpdateDate = projectToUpdate.UpdateDate
+            UpdateDate = projectToUpdate.UpdateDate,
+            EndDate = projectToUpdate.EndDate,
+            IsCompleted = projectToUpdate.IsCompleted,
         };
         response.Data = projectToReturn;
         return Ok(response);

@@ -11,7 +11,6 @@ import { TaskCreate } from "../pages/task-page/task-create";
 import { ProjectListing } from "../pages/projects-page/project-listing";
 import { ProjectUpdate } from "../pages/projects-page/project-update";
 import { ProjectCreate } from "../pages/projects-page/project-create";
-import { ProjectDelete } from "../pages/projects-page/project-delete";
 import { SprintPage } from "../pages/sprint-page/sprint-page";
 import { SprintUpdate} from "../pages/sprint-page/sprint-update";
 import { ProjectTasks } from "../pages/task-page/project-task";
@@ -19,6 +18,7 @@ import { MyTasks } from "../pages/task-page/my-task";
 import TimeEntries from "../pages/time-entry/time-entry";
 import { SprintTasks } from "../pages/task-page/sprint-task";
 import { TaskDetails } from "../pages/task-page/task-detail";
+
 
 export const Routes = () => {
 
@@ -35,7 +35,6 @@ export const Routes = () => {
           <Route path={routes.projectListing} element={<ProjectListing />} />
           <Route path={routes.projectUpdate} element={<ProjectUpdate />} />
           <Route path={routes.projectCreate} element={<ProjectCreate />} />
-          <Route path="/projects/:id/delete" element={<ProjectDelete />} />
           <Route path={routes.projectTasks} element={<ProjectTasks />} />
           <Route path={routes.myTasks} element={<MyTasks />} />
           <Route path={routes.sprintTasks} element={<SprintTasks />} />

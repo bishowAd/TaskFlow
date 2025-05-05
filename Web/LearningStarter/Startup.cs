@@ -179,7 +179,7 @@ public class Startup
                 Description = "This is Project 1111",
                 CreateDate = DateTime.Now,
                 UpdateDate = DateTime.Now,
-                
+                EndDate = new DateTime(2025, 6, 1, 17, 0, 0)
             },
             new()
             {
@@ -187,7 +187,7 @@ public class Startup
                 Description = "This is Project 2",
                 CreateDate = DateTime.Now,
                 UpdateDate = DateTime.Now,
-
+                EndDate = new DateTime(2025, 6, 5, 17, 0, 0)
             }
         };
         dataContext.Set<Project>().AddRange(projectsToSeed);
