@@ -7,11 +7,11 @@ import {
   Button,
   Card,
   Container,
-  Divider,
   Flex,
   Space,
   Text,
   Title,
+  Divider,
 } from "@mantine/core";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPencil, faPlus } from "@fortawesome/free-solid-svg-icons";
@@ -52,60 +52,73 @@ export const Task = () => {
   }, {} as Record<string, TaskGetDto[]>);
 
   return (
-    <Container>
-      <Flex direction="row" justify="space-between">
-        <Title order={2}>Tasks</Title>
-        <Button onClick={() => navigate(routes.taskCreate)}>
-          <FontAwesomeIcon icon={faPlus} />
-          <Space w={8} />
+    <Container py="xl">
+      <Flex justify="space-between" align="center" mb="xl">
+        <Title order={2}>All Tasks</Title>
+        <Button
+          onClick={() => navigate(routes.taskCreate)}
+          leftSection={<FontAwesomeIcon icon={faPlus} />}
+        >
           New Task
         </Button>
       </Flex>
 
-      <Space h="lg" />
-
       {Object.entries(groupedTasks).map(([status, taskGroup]) => (
-        <div key={status}>
-          <Flex justify="space-between" align="center">
-            <Text fw={600} size="lg">
-              {status}
-            </Text>
-            <Text size="sm" color="dimmed">
+        <Box key={status} mb="xl">
+          <Flex justify="space-between" align="center" mb="md">
+            <Title order={3}>{status}</Title>
+            <Text size="sm" c="dimmed">
               {taskGroup.length} task(s)
             </Text>
           </Flex>
-          <Divider my="sm" />
+          <Divider mb="md" />
 
-          <Flex wrap="wrap" gap="md" justify="flex-start">
+          <Flex wrap="wrap" gap="lg" justify="flex-start">
             {taskGroup.map((task) => (
               <Box key={task.id} style={{ width: 300 }}>
-                <Card shadow="sm" padding="lg" radius="md" withBorder>
-                  <Card.Section withBorder inheritPadding py="xs">
-                    <Title order={4}>{task.title}</Title>
+                <Card
+                  shadow="sm"
+                  padding="lg"
+                  radius="lg"
+                  withBorder
+                  style={{
+                    background: "rgba(29, 33, 39, 0.95)",
+                    color: "white",
+                    border: "1px solid rgba(255,255,255,0.05)",
+                  }}
+                >
+                  <Card.Section inheritPadding py="sm">
+                    <Title order={4} style={{ color: "white" }}>
+                      {task.title}
+                    </Title>
                   </Card.Section>
-                  <Space h="sm" />
-                  <Text size="sm" c="dimmed">
+
+                  <Text size="sm" c="dimmed" mt="sm">
                     {task.description}
                   </Text>
-                  <Space h="sm" />
+
                   <Button
                     size="xs"
-                    variant="light"
+                    fullWidth
+                    mt="md"
+                    style={{
+                      backgroundColor: "#0052CC",
+                      color: "white",
+                      borderRadius: "8px",
+                    }}
                     onClick={() =>
                       navigate(routes.taskUpdate.replace(":id", `${task.id}`))
                     }
                   >
                     <FontAwesomeIcon icon={faPencil} />
-                    <Space w={5} />
+                    <Space w={6} />
                     Edit
                   </Button>
                 </Card>
               </Box>
             ))}
           </Flex>
-
-          <Space h="xl" />
-        </div>
+        </Box>
       ))}
     </Container>
   );

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { routes } from "../../routes";
 import { ApiResponse, ProjectGetDto } from "../../constants/types";
 import { showNotification } from "@mantine/notifications";
@@ -108,7 +108,9 @@ const limit = 6;
 export const ProjectListing = () => {
   const [page, setPage] = useState(1);
   const [allProjects, setAllProjects] = useState<ProjectGetDto[]>([]);
-  const [deletingProjectId, setDeletingProjectId] = useState<number | null>(null);
+  const [deletingProjectId, setDeletingProjectId] = useState<number | null>(
+    null
+  );
   const navigate = useNavigate();
   const { classes } = useStyles();
 
@@ -120,28 +122,44 @@ export const ProjectListing = () => {
 
   const fetchProjects = async () => {
     try {
-      const response = await api.get<ApiResponse<ProjectGetDto[]>>("/api/projects");
+      const response = await api.get<ApiResponse<ProjectGetDto[]>>(
+        "/api/projects"
+      );
       if (response.data.hasErrors) {
         showNotification({ color: "red", message: "Error fetching projects." });
         return;
       }
       if (response.data.data) setAllProjects(response.data.data);
     } catch {
-      showNotification({ color: "red", message: "Failed to connect to server." });
+      showNotification({
+        color: "red",
+        message: "Failed to connect to server.",
+      });
     }
   };
 
   const handleDelete = async (id: number) => {
     try {
-      const response = await api.delete<ApiResponse<null>>(`/api/projects/${id}`);
+      const response = await api.delete<ApiResponse<null>>(
+        `/api/projects/${id}`
+      );
       if (response.data.hasErrors) {
-        showNotification({ color: "blue", message: "Failed to delete project." });
+        showNotification({
+          color: "blue",
+          message: "Failed to delete project.",
+        });
         return;
       }
-      showNotification({ color: "blue", message: "Project deleted successfully." });
+      showNotification({
+        color: "blue",
+        message: "Project deleted successfully.",
+      });
       fetchProjects();
     } catch {
-      showNotification({ color: "red", message: "Server error while deleting." });
+      showNotification({
+        color: "red",
+        message: "Server error while deleting.",
+      });
     }
   };
 
@@ -156,95 +174,136 @@ export const ProjectListing = () => {
     }).format(new Date(date));
 
   return (
-    <><div className={classes.homePageContainer}>
-      <Container className={classes.centeredContent}>
-        <Flex justify="space-between" align="center" mb="lg">
-          <Title className={classes.mainTitle}>Projects</Title>
-          <Button className={classes.createButton} onClick={() => navigate(routes.projectCreate)}>
-            <FontAwesomeIcon icon={faPlus} />
-            <Space w={8} />
-            New Project
-          </Button>
-        </Flex>
-
-        <Flex wrap="wrap" gap="xl" justify="space-around">
-          {paginatedProjects.map((project) => {
-            const overdue = calculateOverdue(project.endDate);
-            return (
-              <Card key={project.id} className={classes.glassCard} radius="lg" padding="lg" style={{ width: 360 }}>
-                <Flex justify="space-between" align="center" mb="xs">
-                  <Title order={4} className={classes.cardTitle}>{project.name}</Title>
-                  {project.isCompleted ? (
-                    <Badge color="green">Completed</Badge>
-                  ) : overdue ? (
-                    <Badge color="red">Overdue</Badge>
-                  ) : (
-                    <Badge color="blue">Ongoing</Badge>
-                  )}
-                </Flex>
-                <Text className={classes.projectDescription}>{project.description}</Text>
-                <Box className={classes.projectMeta}>
-                  <Text size="xs">🗓️ Created: {formatDate(project.createDate)}</Text>
-                  <Text size="xs">📅 Due: {formatDate(project.endDate)}</Text>
-                  <Text size="xs">🔄 Updated: {project.updateDate ? formatDate(project.updateDate) : "N/A"}</Text>
-                </Box>
-                <Space h="md" />
-                <Flex justify="space-around">
-                  <Button
-                    size="xs"
-                    className={classes.editButton}
-                    onClick={() => navigate(routes.projectUpdate.replace(":id", `${project.id}`))}
-                  >
-                    <FontAwesomeIcon icon={faPencil} />
-                    <Space w={6} />
-                    Edit
-                  </Button>
-                  <Button
-                    size="xs"
-                    className={classes.deleteButton}
-                    onClick={() => setDeletingProjectId(project.id)}
-                  >
-                    <FontAwesomeIcon icon={faTrash} />
-                    <Space w={6} />
-                    Delete
-                  </Button>
-                </Flex>
-              </Card>
-            );
-          })}
-        </Flex>
-
-        <Space h="lg" />
-        <Flex justify="center">
-          <Pagination total={Math.ceil(allProjects.length / limit)} value={page} onChange={setPage} />
-        </Flex>
-
-        <Modal
-          opened={deletingProjectId !== null}
-          onClose={() => setDeletingProjectId(null)}
-          title="Confirm Deletion"
-          centered
-        >
-          <Text>Are you sure you want to delete this project?</Text>
-          <Space h="md" />
-          <Flex justify="flex-end">
-            <Button variant="outline" onClick={() => setDeletingProjectId(null)} mr="sm">
-              Cancel
-            </Button>
+    <>
+      <div className={classes.homePageContainer}>
+        <Container className={classes.centeredContent}>
+          <Flex justify="space-between" align="center" mb="lg">
+            <Title className={classes.mainTitle}>Projects</Title>
             <Button
-              color="red"
-              onClick={() => {
-                if (deletingProjectId !== null) {
-                  handleDelete(deletingProjectId);
-                  setDeletingProjectId(null);
-                }
-              } }
+              className={classes.createButton}
+              onClick={() => navigate(routes.projectCreate)}
             >
-              Yes, Delete
+              <FontAwesomeIcon icon={faPlus} />
+              <Space w={8} />
+              New Project
             </Button>
           </Flex>
-        </Modal>
-      </Container>
-    </div><AppFooter></AppFooter></>
+
+          <Flex wrap="wrap" gap="xl" justify="space-around">
+            {paginatedProjects.map((project) => {
+              const overdue = calculateOverdue(project.endDate);
+              return (
+                <Card
+                  key={project.id}
+                  className={classes.glassCard}
+                  radius="lg"
+                  padding="lg"
+                  style={{ width: 360 }}
+                >
+                  <Flex justify="space-between" align="center" mb="xs">
+                    <Title order={4}>
+                      <Link
+                        to={routes.projectTasks.replace(":id", `${project.id}`)}
+                        style={{ textDecoration: "none" }}
+                      >
+                        {project.name}
+                      </Link>
+                    </Title>
+
+                    {project.isCompleted ? (
+                      <Badge color="green">Completed</Badge>
+                    ) : overdue ? (
+                      <Badge color="red">Overdue</Badge>
+                    ) : (
+                      <Badge color="blue">Ongoing</Badge>
+                    )}
+                  </Flex>
+                  <Text className={classes.projectDescription}>
+                    {project.description}
+                  </Text>
+                  <Box className={classes.projectMeta}>
+                    <Text size="xs">
+                      🗓️ Created: {formatDate(project.createDate)}
+                    </Text>
+                    {/* <Text size="xs">📅 Due: {formatDate(project.endDate)}</Text> */}
+                    <Text size="xs">
+                      🔄 Updated:{" "}
+                      {project.updateDate
+                        ? formatDate(project.updateDate)
+                        : "N/A"}
+                    </Text>
+                  </Box>
+                  <Space h="md" />
+                  <Flex justify="space-around">
+                    <Button
+                      size="xs"
+                      className={classes.editButton}
+                      onClick={() =>
+                        navigate(
+                          routes.projectUpdate.replace(":id", `${project.id}`)
+                        )
+                      }
+                    >
+                      <FontAwesomeIcon icon={faPencil} />
+                      <Space w={6} />
+                      Edit
+                    </Button>
+                    <Button
+                      size="xs"
+                      className={classes.deleteButton}
+                      onClick={() => setDeletingProjectId(project.id)}
+                    >
+                      <FontAwesomeIcon icon={faTrash} />
+                      <Space w={6} />
+                      Delete
+                    </Button>
+                  </Flex>
+                </Card>
+              );
+            })}
+          </Flex>
+
+          <Space h="lg" />
+          <Flex justify="center">
+            <Pagination
+              total={Math.ceil(allProjects.length / limit)}
+              value={page}
+              onChange={setPage}
+            />
+          </Flex>
+
+          <Modal
+            opened={deletingProjectId !== null}
+            onClose={() => setDeletingProjectId(null)}
+            title="Confirm Deletion"
+            centered
+          >
+            <Text>Are you sure you want to delete this project?</Text>
+            <Space h="md" />
+            <Flex justify="flex-end">
+              <Button
+                variant="outline"
+                onClick={() => setDeletingProjectId(null)}
+                mr="sm"
+              >
+                Cancel
+              </Button>
+              <Button
+                color="red"
+                onClick={() => {
+                  if (deletingProjectId !== null) {
+                    handleDelete(deletingProjectId);
+                    setDeletingProjectId(null);
+                  }
+                }}
+              >
+                Yes, Delete
+              </Button>
+            </Flex>
+          </Modal>
+        </Container>
+      </div>
+      <AppFooter></AppFooter>
+    </>
   );
 };

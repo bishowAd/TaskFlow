@@ -88,6 +88,12 @@ const navigation: NavigationItem[] = [
       to: routes.timeentry,
     }
   },
+  { text: "Tasks",
+    hide: false,
+    nav: {
+      to: routes.task,
+    }
+  },
 ];
 
 const DesktopNavigation = () => {

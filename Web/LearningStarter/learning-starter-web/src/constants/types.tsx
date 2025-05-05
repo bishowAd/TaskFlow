@@ -85,3 +85,11 @@ export type SprintCreateUpdateDto = {
   description: string;
   isCompleted:boolean;
 };
+
+export type TaskEventGetDto = {
+        id: number;
+        taskId: number;
+        userId: number;
+        eventDescription: string;
+        createdAt: string;
+};
