@@ -90,7 +90,6 @@ const useStyles = createStyles((theme) => ({
     boxShadow: "0 8px 30px rgba(0, 0, 0, 0.4)",
     backgroundColor: "#1d2127",
   },
-  
   leftPane: {
     width: "50%",
     backgroundColor: "transparent",
@@ -99,22 +98,20 @@ const useStyles = createStyles((theme) => ({
     alignItems: "center",
     justifyContent: "center",
   },
-  
   rightPane: {
     width: "50%",
+    height: " 100%",
+    maxHeight: "31vh",
     backgroundColor: "#ffffff",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-
   },
-  
   image: {
     maxWidth: "100%",
     maxHeight: "100%",
-    objectFit: "contain",
+    objectFit: "fill",
   },
-  
 }));
 
 export const ProjectCreate = () => {
@@ -127,6 +124,8 @@ export const ProjectCreate = () => {
       description: "",
       createDate: new Date().toISOString(),
       updateDate: "",
+      endDate: "",
+      isCompleted: false
     },
   });
 
@@ -150,8 +149,7 @@ export const ProjectCreate = () => {
   };
 
   return (
-    
-      <><Box className={classes.pageContainer}>
+    <><Box className={classes.pageContainer}>
       <Flex className={classes.splitContainer}>
         {/* LEFT SIDE: Form */}
         <Box className={classes.leftPane}>
@@ -185,6 +183,17 @@ export const ProjectCreate = () => {
                 valueFormat="YYYY-MM-DD hh:mm A"
                 className={classes.input} />
 
+              <DateInput
+                value={mantineForm.values.endDate
+                  ? new Date(mantineForm.values.endDate)
+                  : null}
+                onChange={(date) =>
+                  mantineForm.setFieldValue("endDate", date?.toISOString() || "")
+                }
+                label="Due Date"
+                valueFormat="YYYY-MM-DD"
+                className={classes.input} />
+
               <Flex justify="flex-end" mt="lg">
                 <Button type="submit" className={classes.submitButton}>
                   Submit
@@ -206,11 +215,11 @@ export const ProjectCreate = () => {
         {/* RIGHT SIDE: Image */}
         <Box className={classes.rightPane}>
           <img
-            src="/project.jpg" // 🖼️ put your image in `public/` folder
+            src="/project.jpg"
             alt="image"
             className={classes.image} />
         </Box>
       </Flex>
     </Box><AppFooter></AppFooter></>
-    );
+  );
 };

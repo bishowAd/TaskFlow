@@ -48,17 +48,21 @@ export type TaskStatusGetDto = {
 
 
 export type ProjectGetDto ={
+  endDate: string;
   id: number;
   name: string;
   description: string;
   createDate: string; 
   updateDate: string;
+  isCompleted: false;
 }
 export type ProjectCreateUpdateDto ={
+  endDate: string;
   name: string;
   description: string;
   createDate: string;
   updateDate: string;
+  isCompleted: boolean;
 }
 export type SprintGetDto = {
   id: number;
