@@ -130,15 +130,25 @@ export const ProjectListing = () => {
     const overdue = calculateOverdue(project.endDate);
 
     return (
-      <Card key={project.id} shadow="sm" padding="lg" radius="md" withBorder>
+      <Card key={project.id} shadow="md" padding="lg" radius="md" withBorder>
         <Flex justify="space-between" align="center" mb="xs">
           <Title order={4}>{project.name}</Title>
           {project.isCompleted ? <Badge color="green">Completed</Badge> : overdue ? <Badge color="red">Overdue</Badge> : <Badge color="blue">Ongoing</Badge>}
         </Flex>
         <Text size="sm" c="dimmed" mb="sm">{project.description}</Text>
-        <Text size="xs" c="dimmed">Created Date: {formatToCentralTime(project.createDate)}</Text>
-        <Text size="xs" c="dimmed">Due Date: {formatToCentralTime(project.endDate)}</Text>
-        <Text size="xs" c="dimmed">Updated Date: {project.updateDate ? formatToCentralTime(project.updateDate) : "N/A"}</Text>
+
+        <Text size="md" fw={600}>
+          Created Date: <Text span size="sm" fw={400}>{formatToCentralTime(project.createDate)}</Text>
+        </Text>
+        <Text size="md" fw={600}>
+          Due Date: <Text span size="sm" fw={400}>{formatToCentralTime(project.endDate)}</Text>
+        </Text>
+        <Text size="md" fw={600}>
+          Updated Date: <Text span size="sm" fw={400}>
+            {project.updateDate ? formatToCentralTime(project.updateDate) : "N/A"}
+          </Text>
+        </Text>
+
         <Space h="xs" />
         <Flex justify="space-between">
           <Button size="xs" variant="light" onClick={() => navigate(routes.projectUpdate.replace(":id", `${project.id}`))}>

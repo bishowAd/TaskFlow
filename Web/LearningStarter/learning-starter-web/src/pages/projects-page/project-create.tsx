@@ -8,7 +8,8 @@ import { showNotification } from "@mantine/notifications";
 
 const formatDateForInput = (dateString: string) => {
   const date = new Date(dateString);
-  return date.toISOString().split("T")[0];
+  const localDate = new Date(date.toLocaleString());
+  return localDate.toISOString().slice(0, 10);
 };
 
 export const ProjectCreate = () => {
@@ -42,7 +43,13 @@ export const ProjectCreate = () => {
   return (
     <form onSubmit={mantineForm.onSubmit(submitProject)}>
       <Container size="sm">
-        <Card shadow="sm" padding="lg" radius="md" withBorder>
+        <Card
+          shadow="md"
+          padding="lg"
+          radius="md"
+          withBorder
+          style={{ boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)" }}
+        >
           <Title order={3} mb="md">Create New Project</Title>
 
           <TextInput
@@ -51,6 +58,7 @@ export const ProjectCreate = () => {
             placeholder="Enter project name"
             withAsterisk
             mb="sm"
+            style={{ boxShadow: "0 2px 4px rgba(0,0,0,0.08)" }}
           />
 
           <TextInput
@@ -59,6 +67,7 @@ export const ProjectCreate = () => {
             placeholder="Enter description"
             withAsterisk
             mb="sm"
+            style={{ boxShadow: "0 2px 4px rgba(0,0,0,0.08)" }}
           />
 
           <label style={{ display: "block", marginBottom: "0.5rem" }}>Created Date</label>
@@ -68,17 +77,32 @@ export const ProjectCreate = () => {
             onChange={(e) =>
               mantineForm.setFieldValue("createDate", new Date(e.target.value).toISOString())
             }
-            style={{ width: "100%", padding: "0.5rem", marginBottom: "1rem" }}
+            disabled
+            style={{
+              width: "100%",
+              padding: "0.5rem",
+              marginBottom: "1rem",
+              boxShadow: "0 2px 4px rgba(0,0,0,0.08)",
+              borderRadius: "4px",
+              border: "1px solid #ccc"
+            }}
           />
 
           <label style={{ display: "block", marginBottom: "0.5rem" }}>Due Date</label>
           <input
-          type="date"
-            value={mantineForm.values.endDate ? mantineForm.values.endDate.split("T")[0] : ""}
-           onChange={(e) =>
-           mantineForm.setFieldValue("endDate", e.target.value ? new Date(e.target.value).toISOString().split("T")[0] : "")
+            type="date"
+            value={mantineForm.values.endDate ? mantineForm.values.endDate.slice(0, 10) : ""}
+            onChange={(e) =>
+              mantineForm.setFieldValue("endDate", e.target.value ? new Date(e.target.value).toISOString() : "")
             }
-          style={{ width: "100%", padding: "0.5rem", marginBottom: "1rem" }}
+            style={{
+              width: "100%",
+              padding: "0.5rem",
+              marginBottom: "1rem",
+              boxShadow: "0 2px 4px rgba(0,0,0,0.08)",
+              borderRadius: "4px",
+              border: "1px solid #ccc"
+            }}
           />
 
           <Flex justify="flex-end" mt="md">

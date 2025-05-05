@@ -56,7 +56,19 @@ export const TimeEntries = () => {
 
   useEffect(() => {
     fetchTimeEntries();
+  
+    // Load clock-in data from localStorage if it exists
+    const storedClockIn = localStorage.getItem("clockInTime");
+    const storedUserId = localStorage.getItem("selectedUserId");
+    const storedTaskId = localStorage.getItem("selectedTaskId");
+  
+    if (storedClockIn && storedUserId && storedTaskId) {
+      setClockInTime(new Date(storedClockIn));
+      setSelectedUserId(storedUserId);
+      setSelectedTaskId(storedTaskId);
+    }
   }, []);
+  
 
   const fetchTimeEntries = async () => {
     try {
@@ -75,16 +87,24 @@ export const TimeEntries = () => {
       showNotification({ message: "Please select User ID and Task ID!", color: "red" });
       return;
     }
-    setClockInTime(new Date());
+    const now = new Date();
+    setClockInTime(now);
+  
+    // Save to localStorage
+    localStorage.setItem("clockInTime", now.toISOString());
+    localStorage.setItem("selectedUserId", selectedUserId);
+    localStorage.setItem("selectedTaskId", selectedTaskId);
+  
     showNotification({ message: "Clocked In!", color: "green" });
   };
+  
 
   const handleClockOut = async () => {
     if (!clockInTime) {
       showNotification({ message: "You must clock in first!", color: "red" });
       return;
     }
-
+  
     const now = new Date();
     const payload: TimeEntryCreateDto = {
       userId: Number(selectedUserId),
@@ -92,7 +112,7 @@ export const TimeEntries = () => {
       startDate: clockInTime.toISOString(),
       endDate: now.toISOString(),
     };
-
+  
     try {
       const response = await api.post<ApiResponse<TimeEntryGetDto>>("/api/TimeEntries", payload);
       if (response.data.data) {
@@ -100,11 +120,17 @@ export const TimeEntries = () => {
         showNotification({ message: "Clocked Out and entry saved!", color: "blue" });
       }
       resetClockForm();
+  
+      // Clear localStorage
+      localStorage.removeItem("clockInTime");
+      localStorage.removeItem("selectedUserId");
+      localStorage.removeItem("selectedTaskId");
     } catch (error) {
       showNotification({ message: "Error saving time entry", color: "red" });
       console.error(error);
     }
   };
+  
 
   const resetClockForm = () => {
     setClockInTime(null);

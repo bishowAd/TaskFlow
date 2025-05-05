@@ -13,6 +13,9 @@ import api from "../../config/axios";
 import { showNotification } from "@mantine/notifications";
 import { createStyles } from "@mantine/emotion";
 import { LandingPage } from "../landing-page/landing-page";
+import { routes } from "../../routes";
+import { useNavigate } from "react-router-dom";
+
 
 type LoginRequest = {
   userName: string;
@@ -44,7 +47,7 @@ export const LoginPage = ({
         value.length <= 0 ? "Password must not be empty" : null,
     },
   });
-
+  const navigate = useNavigate();
   const [, submitLogin] = useAsyncFn(async (values: LoginRequest) => {
 
     const response = await api.post<LoginResponse>(`/api/authenticate`, values);
@@ -64,6 +67,10 @@ export const LoginPage = ({
       
     }
   }, []);
+
+  function navigates(user: string): void {
+    throw new Error("Function not implemented.");
+  }
 
   return (
     <PageWrapper >
@@ -94,6 +101,10 @@ export const LoginPage = ({
               <Container px={0}>
                 <Button className={classes.loginButton} type="submit">
                   Login
+                </Button>
+
+                <Button className={classes.loginButton} type="button"  onClick={() => navigate("/signup")}>
+                  Sign Up
                 </Button>
               </Container>
             </Container>

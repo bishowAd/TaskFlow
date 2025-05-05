@@ -36,12 +36,12 @@ export interface UserGetDto {
 
 const useStyles = createStyles((theme) => ({
   root: {
-    backgroundColor: "#11284b",
+    
     minHeight: "100vh",
     padding: theme.spacing.xl,
   },
   card: {
-    backgroundColor: "#1A1B1E",
+    
     padding: theme.spacing.md,
     borderRadius: theme.radius.md,
     boxShadow: theme.shadows.sm,

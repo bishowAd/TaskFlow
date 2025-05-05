@@ -48,30 +48,44 @@ export const LandingPage = () => {
 
 const useStyles = createStyles((theme) => ({
   homePageContainer: {
-    width: '100vw',
+    // width: '100vw',
     height: '100vh',
-    backgroundColor: "#f4f6f8", // Light background for better contrast
+    backgroundColor: "#1d2127", // Light background for better contrast
     fontFamily: " 'Montserrat', sans-serif",
     display: "flex",
     justifyContent: "center",
     alignItems: "center",
   },
   centeredContent: {
+    position: "absolute",
+    top: "61%",
+    // left: "40%",
+    transform: "translate(-50%, -50%)", // center the element
     display: "flex",
+    backgroundColor: "#252930",
     flexDirection: "column",
     alignItems: "center",
+    justifyContent: "center",
     gap: "2rem",
+    width: "95vw",         // expands past viewport on both sides
+    height: "95vh",         // adjust as needed
+    borderRadius: "30px",
+    boxShadow: "0 8px 24px rgba(0, 0, 0, 0.3)",
+    padding: "3rem",
+    zIndex: 10
   },
+  
+  
   mainTitle: {
     fontSize: "7rem",
     fontWeight: 900,
     textAlign: "center",
-    color: "#1a1a1a",
+    color: "#d1d7eo",
     fontFamily: "'Montserrat', sans-serif",
   },
   subtitle: {
     fontSize: "2rem",
-    color: "#555",
+    color: "#aaaeb6",
     textAlign: "center",
     maxWidth: "500px",
     fontFamily: "'Nunito', sans-serif",
