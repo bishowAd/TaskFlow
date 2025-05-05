@@ -40,7 +40,6 @@ export const LoginPage = ({ fetchCurrentUser }: { fetchCurrentUser: () => void }
       password: (value) => (!value ? "Password must not be empty" : null),
     },
   });
-  const navigate = useNavigate();
   const [, submitLogin] = useAsyncFn(async (values: LoginRequest) => {
     const response = await api.post<LoginResponse>(`/api/authenticate`, values);
     if (response.data.hasErrors) {
